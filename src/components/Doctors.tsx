@@ -1,121 +1,316 @@
 "use client";
 
+import { useState, type KeyboardEvent } from "react";
 import Image from "next/image";
-import { Award, CheckCircle, ArrowRight, ShieldCheck, HeartPulse, Phone } from "lucide-react";
+import type { Swiper as SwiperType } from "swiper";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y, Keyboard } from "swiper/modules";
+import {
+  GraduationCap,
+  Hospital,
+  HeartPulse,
+  ArrowRight,
+  BadgeCheck,
+  ChevronLeft,
+  ChevronRight,
+  Phone,
+  CalendarDays,
+  Award,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
+import { clinic } from "@/config/clinic";
+import { VISIBLE_DOCTORS as DOCTORS, type Doctor } from "@/config/content";
+import SectionHeading from "@/components/SectionHeading";
+import { LogoMark } from "@/components/Logo";
 
-export default function Doctors() {
+import "swiper/css";
+
+const HIGHLIGHT_ICONS = [GraduationCap, Hospital, HeartPulse];
+type Tab = "about" | "experience" | "quals";
+
+function DoctorPhoto({ doctor, alt, className }: { doctor: Doctor; alt: string; className?: string }) {
+  return (
+    <div className={`bg-gradient-to-br from-primary-700 to-primary-950 ${className ?? "relative"}`}>
+      {doctor.photo ? (
+        <Image src={doctor.photo} alt={alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_22%]" />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <LogoMark className="w-28 h-28" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DoctorCard({ doctor }: { doctor: Doctor }) {
   const { t } = useLanguage();
   const { openConsultation } = useModal();
+  const k = (field: string) => t(`team.doctors.${doctor.id}.${field}`);
+
+  const tabs: { id: Tab; label: string }[] = [
+    { id: "about", label: t("team.tabAbout") },
+    ...(doctor.experience.length ? [{ id: "experience" as Tab, label: t("team.tabExperience") }] : []),
+    ...(doctor.quals.length ? [{ id: "quals" as Tab, label: t("team.tabQualifications") }] : []),
+  ];
+  const [tab, setTab] = useState<Tab>("about");
+  const panelId = (id: Tab) => `${doctor.id}-panel-${id}`;
+  const tabId = (id: Tab) => `${doctor.id}-tab-${id}`;
+
+  // ARIA tabs pattern: arrow keys / Home / End move between tabs; only the selected tab is in the Tab order.
+  const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const i = tabs.findIndex((tb) => tb.id === tab);
+    const next =
+      e.key === "ArrowRight" ? (i + 1) % tabs.length
+      : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length
+      : e.key === "Home" ? 0
+      : e.key === "End" ? tabs.length - 1
+      : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    setTab(tabs[next].id);
+    document.getElementById(tabId(tabs[next].id))?.focus();
+  };
+
   return (
-    <section id="doctors" className="py-24 relative overflow-hidden">
-      {/* 50px Grid Background Pattern */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
-        style={{ backgroundImage: 'linear-gradient(to right, #002331ff 1px, transparent 1px), linear-gradient(to bottom, #00244dff 1px, transparent 1px)', backgroundSize: '40px 40px' }}
-      ></div>
+    <article className="bg-white rounded-[2rem] shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:h-[600px]">
+      {/* Photo */}
+      <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-0">
+        <DoctorPhoto doctor={doctor} alt={`${k("name")} – ${k("role")}`} className="absolute inset-0" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary-950/80 via-primary-950/20 to-transparent" aria-hidden="true" />
+        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-white/90 backdrop-blur text-primary-900 text-xs font-bold px-3 py-1.5 rounded-full shadow">
+          <BadgeCheck size={15} className="text-accent-600" aria-hidden="true" />
+          {k("badge")}
+        </span>
+        {doctor.highlights.length > 0 && (
+          <ul className="absolute inset-x-4 bottom-4 flex flex-col gap-2">
+            {doctor.highlights.map((h, i) => {
+              const Icon = HIGHLIGHT_ICONS[i % HIGHLIGHT_ICONS.length];
+              return (
+                <li
+                  key={h}
+                  className="inline-flex items-center gap-2 self-start bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full"
+                >
+                  <Icon size={15} className="text-accent-300 shrink-0" aria-hidden="true" />
+                  {k(h)}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
 
-      {/* Decorative background elements */}
-      <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-96 h-96 bg-primary-100/50 rounded-full blur-3xl opacity-50 z-0 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/3 w-96 h-96 bg-blue-100/50 rounded-full blur-3xl opacity-50 z-0 pointer-events-none"></div>
+      {/* Details */}
+      <div className="p-6 sm:p-8 lg:p-10 flex flex-col min-h-0">
+        <h3 className="text-2xl md:text-3xl font-extrabold text-primary-950 tracking-tight">{k("name")}</h3>
+        <p className="text-accent-700 font-semibold mt-1 mb-5">{k("role")}</p>
 
-      <div className="container mx-auto px-4 max-w-7xl relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-primary-600 font-bold uppercase tracking-wider text-sm mb-3 block">{t("doctors.subtitle")}</span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">{t("doctors.title")}</h2>
-          <p className="text-lg text-slate-600">
-            {t("doctors.description")}
-          </p>
-        </div>
+        {/* Tabs */}
+        {tabs.length > 1 && (
+          <div role="tablist" aria-label={k("name")} className="flex gap-1 p-1 bg-slate-100 rounded-full mb-5 overflow-x-auto [scrollbar-width:none]">
+            {tabs.map((tb) => (
+              <button
+                key={tb.id}
+                type="button"
+                role="tab"
+                id={tabId(tb.id)}
+                aria-selected={tab === tb.id}
+                aria-controls={panelId(tb.id)}
+                tabIndex={tab === tb.id ? 0 : -1}
+                onClick={() => setTab(tb.id)}
+                onKeyDown={onTabKey}
+                className={`flex-1 whitespace-nowrap px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
+                  tab === tb.id ? "bg-white text-primary-900 shadow" : "text-slate-600 hover:text-primary-800"
+                }`}
+              >
+                {tb.label}
+              </button>
+            ))}
+          </div>
+        )}
 
-        <div className="max-w-4xl mx-auto">
-          {/* Stunning Profile Card */}
-          <div className="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] border border-slate-100 flex flex-col md:flex-row gap-10 md:gap-16 items-center md:items-start group transition-all relative overflow-hidden">
+        <div
+          role="tabpanel"
+          id={panelId(tab)}
+          aria-labelledby={tabs.length > 1 ? tabId(tab) : undefined}
+          tabIndex={0}
+          className="flex-1 min-h-0 lg:overflow-y-auto lg:pr-2 [scrollbar-width:thin]"
+        >
+          {tab === "about" && (
+            <div>
+              <p className="text-slate-600 leading-relaxed mb-5">{k("bio")}</p>
+              {doctor.placeholder && <p className="text-sm font-semibold text-accent-700">{t("team.comingSoon")}</p>}
+              {doctor.interests.length > 0 && (
+                <>
+                  <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500 mb-3">{t("team.interestsTitle")}</h4>
+                  <ul className="flex flex-wrap gap-2">
+                    {doctor.interests.map((i) => (
+                      <li key={i} className="px-3 py-1.5 rounded-full bg-primary-50 text-primary-800 text-sm font-semibold border border-primary-100">
+                        {k(i)}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          )}
 
-            {/* Soft background gradient inside card */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white via-white to-blue-50/40 z-0"></div>
-
-            {/* Profile Image with rings */}
-            <div className="relative z-10 shrink-0 mt-2">
-              <div className="absolute inset-0 bg-primary-200 rounded-full blur-xl opacity-40 group-hover:opacity-60 transition-opacity duration-500"></div>
-              <div className="relative w-48 h-48 md:w-56 md:h-[350px] bg-gradient-to-br from-primary-100 to-blue-50 rounded-full p-2.5 shadow-xl">
-                <div className="w-full h-full relative rounded-full overflow-hidden border-4 border-white shadow-inner bg-white">
-                  <Image
-                    src="/images/DrShyamKumarv.png"
-                    alt="Dr. Shyam Kumar Profile"
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+          {tab === "experience" && (
+            <ol className="relative border-l-2 border-accent-200 ml-2 space-y-6">
+              {doctor.experience.map((e, idx) => (
+                <li key={e.key} className="relative pl-6">
+                  <span
+                    className={`absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-white shadow ${idx === 0 ? "bg-accent-500" : "bg-primary-400"}`}
+                    aria-hidden="true"
                   />
-                </div>
-
-                {/* Floating Badge */}
-                <div className="absolute -bottom-2 -right-2 bg-white text-primary-600 p-3 rounded-full shadow-lg border border-slate-100">
-                  <Award size={24} className="animate-pulse" />
-                </div>
-              </div>
-            </div>
-
-            {/* Content Side */}
-            <div className="text-center md:text-left flex-1 relative z-10 pt-2 md:pt-4">
-              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-5 shadow-sm border border-blue-100/50">
-                {t("doctors.badge")}
-              </div>
-
-              <h3 className="text-3xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">{t("doctors.name")}</h3>
-              <p className="text-primary-600 font-semibold mb-6 text-lg md:text-xl">{t("doctors.role")}</p>
-
-              <div className="h-px w-full bg-gradient-to-r from-slate-100 via-slate-200 to-transparent mb-6"></div>
-
-              <ul className="space-y-4 text-slate-700 text-base md:text-lg mb-8">
-                <li className="flex items-start gap-3 md:gap-4 justify-start">
-                  <div className="bg-green-50 text-green-600 p-1.5 rounded-full shrink-0 mt-0.5">
-                    <CheckCircle className="w-5 h-5" />
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <h4 className="font-bold text-primary-950">{k(e.key)}</h4>
+                    {e.hasPeriod && (
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-accent-800 bg-accent-50 border border-accent-100 px-2 py-0.5 rounded-full">
+                        <CalendarDays size={12} aria-hidden="true" />
+                        {k(`${e.key}Period`)}
+                      </span>
+                    )}
                   </div>
-                  <span className="font-medium text-start text-slate-800">{t("doctors.point1")}</span>
+                  <p className="text-sm font-semibold text-primary-600 mt-0.5">{k(`${e.key}Place`)}</p>
+                  <p className="text-sm text-slate-600 leading-relaxed mt-1.5">{k(`${e.key}Text`)}</p>
+                  {e.tags && (
+                    <ul className="flex flex-wrap gap-1.5 mt-3">
+                      {e.tags.map((tag) => (
+                        <li key={tag} className="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">
+                          {k(tag)}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
-                <li className="flex items-start gap-3 md:gap-4 justify-start">
-                  <div className="bg-primary-50 text-primary-600 p-1.5 rounded-full shrink-0 mt-0.5">
-                    <CheckCircle className="w-5 h-5" />
-                  </div>
-                  <span className="text-start">{t("doctors.point2")}</span>
-                </li>
-                <li className="flex items-start gap-3 md:gap-4 justify-start">
-                  <div className="bg-rose-50 text-rose-500 p-1.5 rounded-full shrink-0 mt-0.5">
-                    <HeartPulse className="w-5 h-5" />
-                  </div>
-                  <span className="text-start">{t("doctors.point3")}</span>
-                </li>
-              </ul>
+              ))}
+            </ol>
+          )}
 
-              <div className="flex flex-col md:flex-row items-center gap-4">
-                <button
-                  onClick={openConsultation}
-                  className="inline-flex items-center justify-center gap-2 w-full md:w-auto px-8 py-3.5 bg-slate-900 text-white rounded-xl font-semibold hover:bg-primary-600 transition-colors shadow-md hover:shadow-lg group/btn"
-                >
-                  {t("doctors.button")}
-                  <ArrowRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
-                </button>
-                <a
-                  href={`tel:${t("common.phoneNumberRaw")}`}
-                  className="inline-flex items-center justify-center gap-2 w-full md:w-auto px-6 py-3.5 bg-primary-50 text-primary-700 rounded-xl font-bold hover:bg-primary-100 transition-colors group/call"
-                >
-                  <Phone size={18} className="fill-primary-600 group-hover/call:animate-bounce" />
-                  {t("common.phoneNumber")}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 flex justify-center">
-            {/* Note about home visits below the card to draw attention */}
-            <div className="inline-flex items-center gap-3 px-6 py-4 bg-emerald-50 border border-emerald-100 rounded-2xl shadow-sm text-emerald-800">
-              <ShieldCheck className="text-emerald-500 shrink-0" size={24} />
-              <span className="font-semibold text-sm sm:text-base">{t("doctors.homeVisitNote")}</span>
-            </div>
-          </div>
-
+          {tab === "quals" && (
+            <ul className="space-y-4">
+              {doctor.quals.map((q, i) => {
+                const Icon = i === 0 ? GraduationCap : Award;
+                return (
+                  <li key={q} className="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div className="w-11 h-11 rounded-xl bg-primary-800 text-accent-300 flex items-center justify-center shrink-0">
+                      <Icon size={20} aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-primary-950">{k(q)}</p>
+                      <p className="text-sm text-slate-500">{k(`${q}Detail`)}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
+
+        {/* Actions */}
+        <div className="flex flex-wrap items-center gap-3 pt-6 mt-auto">
+          <button
+            type="button"
+            onClick={openConsultation}
+            className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent-600 hover:bg-accent-700 text-white rounded-full font-bold shadow-md transition-colors"
+          >
+            {t("team.button")}
+            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          </button>
+          <a
+            href={`tel:${clinic.phoneRaw}`}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-primary-200 text-primary-800 font-bold hover:border-primary-400 transition-colors"
+          >
+            <Phone size={16} aria-hidden="true" />
+            {t("common.callNow")}
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** The clinic's doctors, one per slide. Add or edit doctors in DOCTORS (src/config/content.ts) and `team.doctors` in the locale files. */
+export default function Doctors() {
+  const { t } = useLanguage();
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [active, setActive] = useState(0);
+  const count = DOCTORS.length;
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  const arrowClass =
+    "w-12 h-12 rounded-full border border-white/25 text-white flex items-center justify-center hover:bg-accent-500 hover:border-accent-500 transition-colors disabled:opacity-30 disabled:pointer-events-none";
+
+  return (
+    <section id="team" aria-labelledby="team-title" className="relative py-20 md:py-28 overflow-clip bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800">
+      {/* Decoration */}
+      <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-accent-500/15 blur-3xl pointer-events-none" aria-hidden="true" />
+      <div className="absolute -bottom-40 -right-24 w-[520px] h-[520px] rounded-full bg-primary-400/15 blur-3xl pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute inset-0 opacity-[0.07] pointer-events-none"
+        style={{ backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+        aria-hidden="true"
+      />
+
+      <div className="relative container mx-auto max-w-7xl px-4">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+          <div className="[&>div]:mb-0">
+            <SectionHeading id="team-title" tone="dark" align="left" eyebrow={t("team.subtitle")} title={t("team.title")} description={t("team.description")} />
+          </div>
+          {count > 1 && (
+            <div className="flex items-center gap-4 shrink-0">
+              <span className="text-primary-100 font-bold tabular-nums">
+                <span className="text-accent-300 text-2xl">{pad(active + 1)}</span> / {pad(count)}
+              </span>
+              <button type="button" aria-label={t("team.prev")} className={arrowClass} onClick={() => swiper?.slidePrev()} disabled={active === 0}>
+                <ChevronLeft size={22} />
+              </button>
+              <button type="button" aria-label={t("team.next")} className={arrowClass} onClick={() => swiper?.slideNext()} disabled={active === count - 1}>
+                <ChevronRight size={22} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        <Swiper
+          modules={[A11y, Keyboard]}
+          slidesPerView={1}
+          spaceBetween={32}
+          keyboard={{ enabled: true, onlyInViewport: true }}
+          onSwiper={setSwiper}
+          onSlideChange={(s) => setActive(s.activeIndex)}
+          className="!overflow-clip !pb-8 !-mb-8"
+        >
+          {DOCTORS.map((d) => (
+            <SwiperSlide key={d.id} className="!h-auto">
+              <DoctorCard doctor={d} />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+
+        {/* Doctor picker */}
+        {count > 1 && (
+          <div className="mt-8 flex flex-wrap justify-center gap-3" role="group" aria-label={t("team.subtitle")}>
+            {DOCTORS.map((d, i) => (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => swiper?.slideTo(i)}
+                aria-current={active === i}
+                className={`flex items-center gap-3 pl-1.5 pr-5 py-1.5 rounded-full border transition-all ${
+                  active === i ? "bg-white border-white text-primary-950 shadow-lg" : "border-white/20 text-primary-100 hover:border-white/50"
+                }`}
+              >
+                <DoctorPhoto doctor={d} alt="" className="relative w-10 h-10 rounded-full overflow-hidden shrink-0" />
+                <span className="text-left leading-tight">
+                  <span className="block text-sm font-bold">{t(`team.doctors.${d.id}.name`)}</span>
+                  <span className={`block text-xs ${active === i ? "text-accent-700" : "text-primary-200"}`}>{t(`team.doctors.${d.id}.role`)}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

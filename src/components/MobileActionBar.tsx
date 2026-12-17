@@ -1,0 +1,33 @@
+"use client";
+
+import { Phone, CalendarCheck } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import { useModal } from "@/context/ModalContext";
+import { clinic } from "@/config/clinic";
+
+/** Sticky Call / Book bar on small screens, so booking is always one tap away. */
+export default function MobileActionBar() {
+  const { t } = useLanguage();
+  const { openConsultation } = useModal();
+
+  return (
+    <aside aria-label={t("a11y.quickActions")} className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-[auto_1fr] gap-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <a
+        href={`tel:${clinic.phoneRaw}`}
+        aria-label={`${t("mobileBar.call")} ${clinic.phone}`}
+        className="flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-primary-200 text-primary-800 font-bold"
+      >
+        <Phone size={18} aria-hidden="true" />
+        {t("mobileBar.call")}
+      </a>
+      <button
+        type="button"
+        onClick={openConsultation}
+        className="flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent-600 text-white font-bold shadow-md"
+      >
+        <CalendarCheck size={18} aria-hidden="true" />
+        {t("mobileBar.book")}
+      </button>
+    </aside>
+  );
+}

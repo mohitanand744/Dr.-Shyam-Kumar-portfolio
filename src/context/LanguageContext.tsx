@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 import en from "@/locales/en.json";
 import hi from "@/locales/hi.json";
 
@@ -12,49 +12,49 @@ interface LanguageContextType {
   t: (key: string) => string;
 }
 
+const STORAGE_KEY = "language";
+const dictionaries: Record<Language, unknown> = { en, hi };
+const listeners = new Set<() => void>();
+
+function readLanguage(): Language {
+  return localStorage.getItem(STORAGE_KEY) === "hi" ? "hi" : "en";
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function lookup(dict: unknown, key: string): string | undefined {
+  let value: unknown = dict;
+  for (const k of key.split(".")) {
+    if (value === null || typeof value !== "object" || !(k in value)) return undefined;
+    value = (value as Record<string, unknown>)[k];
+  }
+  return typeof value === "string" ? value : undefined;
+}
+
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
-  const [mounted, setMounted] = useState(false);
+  // The server (and hydration) render English; a saved Hindi preference is applied right after hydration.
+  const language = useSyncExternalStore(subscribe, readLanguage, () => "en" as Language);
 
   useEffect(() => {
-    setMounted(true);
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage === "en" || savedLanguage === "hi") {
-      setLanguage(savedLanguage);
-    }
-  }, []);
+    document.documentElement.lang = language;
+  }, [language]);
 
-  const toggleLanguage = () => {
-    const newLanguage = language === "en" ? "hi" : "en";
-    setLanguage(newLanguage);
-    localStorage.setItem("language", newLanguage);
-  };
+  const toggleLanguage = useCallback(() => {
+    localStorage.setItem(STORAGE_KEY, language === "en" ? "hi" : "en");
+    listeners.forEach((l) => l());
+  }, [language]);
 
-  const t = (key: string) => {
-    const keys = key.split(".");
-    let value: any = language === "en" ? en : hi;
-
-    for (const k of keys) {
-      if (value[k] === undefined) {
-        return key; // Fallback to key if not found
-      }
-      value = value[k];
-    }
-    return value;
-  };
-
-  // We still render children but we wrap them. We might have a slight text flash on load
-  // if user prefers Hindi, which is acceptable for a static-generated site changing to client-side.
-  // To avoid hydration mismatch errors on text nodes, we might need a workaround, but 
-  // keeping it simple for now.
-
-  return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
-      {mounted ? children : <div style={{ visibility: "hidden" }}>{children}</div>}
-    </LanguageContext.Provider>
+  const t = useCallback(
+    (key: string) => lookup(dictionaries[language], key) ?? lookup(dictionaries.en, key) ?? key,
+    [language],
   );
+
+  return <LanguageContext.Provider value={{ language, toggleLanguage, t }}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

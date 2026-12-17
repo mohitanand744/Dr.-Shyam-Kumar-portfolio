@@ -3,68 +3,78 @@
 import Link from "next/link";
 import { Phone, MapPin, Mail, Clock } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { useModal } from "@/context/ModalContext";
+import { clinic } from "@/config/clinic";
+import Logo from "@/components/Logo";
+import { NAV_LINKS } from "@/components/Navbar";
+import { SERVICE_KEYS } from "@/config/content";
 
 export default function Footer() {
   const { t } = useLanguage();
-  const { openConsultation } = useModal();
 
   return (
-    <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-          {/* Brand & Intro */}
+    <footer className="bg-primary-950 text-primary-100/80 pt-16 pb-28 md:pb-10">
+      <div className="container mx-auto max-w-7xl px-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
-            <h3 className="text-2xl font-bold text-white tracking-tight mb-4">
-              {t("footer.title")}
-            </h3>
-            <p className="mb-4 text-slate-400">
-              {t("footer.description")}
-            </p>
-            <div className="inline-flex items-center gap-2 bg-primary-900/50 text-primary-300 px-4 py-2 rounded-lg text-sm font-semibold border border-primary-800/50">
-              {t("footer.badge")}
-            </div>
+            <Logo title={t("common.clinicName")} subtitle={t("common.clinicType")} variant="dark" />
+            <p className="mt-5 leading-relaxed">{t("footer.description")}</p>
           </div>
 
-          {/* Quick Links */}
+          <nav aria-label={t("footer.quickLinks")}>
+            <h3 className="text-white font-bold mb-4">{t("footer.quickLinks")}</h3>
+            <ul className="space-y-2.5">
+              {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-accent-300 transition-colors">{t(l.key)}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href="#faq" className="hover:text-accent-300 transition-colors">{t("faq.subtitle")}</Link>
+              </li>
+            </ul>
+          </nav>
+
           <div>
-            <h4 className="text-lg font-semibold text-white mb-4">{t("footer.quickLinks")}</h4>
-            <ul className="space-y-2">
-              <li><Link href="#about" className="hover:text-primary-400 transition-colors">{t("footer.linkAbout")}</Link></li>
-              <li><Link href="#services" className="hover:text-primary-400 transition-colors">{t("footer.linkServices")}</Link></li>
-              <li><Link href="#doctors" className="hover:text-primary-400 transition-colors">{t("footer.linkDoctors")}</Link></li>
-              <li><Link href="#faq" className="hover:text-primary-400 transition-colors">{t("footer.linkFAQ")}</Link></li>
+            <h3 className="text-white font-bold mb-4">{t("footer.servicesTitle")}</h3>
+            <ul className="space-y-2.5">
+              {SERVICE_KEYS.slice(0, 6).map((k) => (
+                <li key={k}>
+                  <Link href="#services" className="hover:text-accent-300 transition-colors">{t(`services.${k}.title`)}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
-            <h4 className="text-lg font-semibold text-white mb-4">{t("footer.contactTitle")}</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="text-primary-500 mt-1 shrink-0" size={20} />
-                <span>{t("footer.address")}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="text-primary-500 shrink-0" size={20} />
-                <a href={`tel:${t("common.phoneNumberRaw")}`} className="hover:text-primary-400 transition-colors">
-                  {t("footer.call")}: <span className="font-semibold text-white">{t("common.phoneNumber")}</span>
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="text-primary-500 shrink-0" size={20} />
-                <a href={`mailto:${t("footer.email")}`} className="hover:text-primary-400 transition-colors">
-                  <span className="font-semibold text-white">{t("footer.email")}</span>
-                </a>
-              </li>
-            </ul>
+            <h3 className="text-white font-bold mb-4">{t("footer.contactTitle")}</h3>
+            <address className="not-italic space-y-4">
+              <p className="flex gap-3">
+                <MapPin size={18} className="text-accent-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{t("common.address")}</span>
+              </p>
+              <p className="flex gap-3">
+                <Phone size={18} className="text-accent-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <a href={`tel:${clinic.phoneRaw}`} className="font-semibold text-white hover:text-accent-300">{clinic.phone}</a>
+              </p>
+              <p className="flex gap-3">
+                <Mail size={18} className="text-accent-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <a href={`mailto:${clinic.email}`} className="hover:text-accent-300 break-all">{clinic.email}</a>
+              </p>
+              <p className="flex gap-3">
+                <Clock size={18} className="text-accent-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>
+                  {t("common.hoursWeek")}
+                  <br />
+                  <span className="text-sm text-primary-200/70">{t("common.hoursNote")}</span>
+                </span>
+              </p>
+            </address>
           </div>
-
         </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-800 text-sm text-center text-slate-500">
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-sm text-primary-200/70">
           <p>{t("footer.copyright").replace("{year}", new Date().getFullYear().toString())}</p>
+          <p>{t("footer.disclaimer")}</p>
         </div>
       </div>
     </footer>

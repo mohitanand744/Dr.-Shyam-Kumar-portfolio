@@ -1,179 +1,357 @@
 {
   "common": {
-    "phoneNumber": "+91 73689 35837",
-    "phoneNumberRaw": "+917368935837",
-    "email": "15shyamsah@gmail.com",
-    "address": "Sitamarhi, Bihar, 843302"
+    "clinicName": "Ortho Neuro",
+    "clinicType": "Physiotherapy Clinic & Rehabilitation",
+    "address": "Opposite South Gate of Sadar Hospital, Sitamarhi (Beside Durga Mandir, Bata Gali), Bihar 843302",
+    "hoursShort": "Open daily · 8 AM – 8 PM",
+    "hoursWeek": "Open every day: 8:00 AM – 8:00 PM",
+    "bookAppointment": "Book Appointment",
+    "callNow": "Call Now",
+    "learnMore": "Learn more",
+    "clinicFullName": "Ortho Neuro Physiotherapy Clinic & Rehabilitation",
+    "hoursNote": "Open 7 days a week, Sundays included. Home visits by appointment.",
+    "addressShort": "Near Sadar Hospital, Sitamarhi"
   },
   "navbar": {
-    "callForAppt": "Available for Full-time & Internship Roles",
-    "address": "Sitamarhi, Bihar 843302",
-    "title": "Dr. Shyam Kumar",
-    "subtitle": "Physiotherapist Candidate",
-    "navAbout": "Summary",
-    "navServices": "Clinical Skills",
-    "navDoctor": "My Profile",
-    "navFAQ": "Education",
-    "freeConsultation": "Contact Me"
+    "topNote": "Expert physiotherapy & rehabilitation in Sitamarhi",
+    "navServices": "Services",
+    "navTreatments": "Treatments",
+    "navTeam": "Our Doctors",
+    "navFacilities": "Facilities",
+    "navReviews": "Reviews",
+    "navContact": "Contact",
+    "menu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
-    "badge": "Actively seeking Physiotherapy Internship / Job Opportunities",
-    "heading1": "Passionate & Dedicated Physiotherapist",
-    "heading2": "Ready to Transform Patient Lives.",
-    "description": "Highly motivated physiotherapy professional with a strong foundation in modern rehabilitation techniques, seeking to contribute my skills and learn in a dynamic clinical environment.",
-    "bookVisit": "Contact for Opportunities",
-    "freeConsultation": "View Resume / Profile",
-    "noSideEffects": "Evidence-Based",
-    "modernEquipment": "Hands-on Therapy",
-    "homeVisits": "Patient-Centric",
-    "experienceYears": "Active",
-    "experienceText": "Learner"
+    "badge": "Now accepting new patients",
+    "heading1": "Move better.",
+    "heading2": "Live pain-free.",
+    "description": "Personalised physiotherapy for back and neck pain, joint problems, sports injuries, stroke recovery and post-surgery rehabilitation — at our clinic in Sitamarhi or in the comfort of your home.",
+    "trust1": "Qualified physiotherapists",
+    "trust2": "One-to-one sessions",
+    "trust3": "Open 7 days a week",
+    "cardTitle": "Same-week appointments",
+    "cardText": "Call or book online in a minute",
+    "card2Title": "Drug-free recovery",
+    "card2Text": "Hands-on care & guided exercise",
+    "headingKicker": "Physiotherapy & rehabilitation clinic in Sitamarhi"
   },
-  "about": {
-    "badgeYears": "100%",
-    "badgeText": "Dedicated",
-    "subtitle": "Aspiring Physiotherapy Professional",
-    "title": "Passionate about Rehabilitation & Patient Care",
-    "description": "I am Dr. Shyam Kumar, a dedicated physiotherapist focusing on neuro-rehabilitation, orthopedic care, and sports injuries. I am eager to apply my academic knowledge and clinical skills to provide excellent patient care and grow professionally within a reputable hospital or clinic.",
-    "cond1": "Orthopedic Rehabilitation",
-    "cond2": "Neurological Physiotherapy",
-    "cond3": "Sports Injury Management",
-    "cond4": "Post-Surgical Rehab",
-    "cond5": "Manual Therapy",
-    "cond6": "Electrotherapy Modalities",
-    "cond7": "Geriatric Care",
-    "cond8": "Pediatric Physiotherapy",
-    "cond9": "Cardiopulmonary Rehab"
+  "highlights": {
+    "h1Title": "Thorough assessment",
+    "h1Text": "We find the cause of your pain, not just the symptoms.",
+    "h2Title": "Personal treatment plan",
+    "h2Text": "Every plan is built around your body, goals and daily life.",
+    "h3Title": "Evidence-based care",
+    "h3Text": "Modern, proven techniques with no medicines or side effects.",
+    "h4Title": "Care at home",
+    "h4Text": "Home physiotherapy for elderly and post-operative patients.",
+    "title": "Why choose our clinic"
   },
   "services": {
-    "title": "Clinical Skills & Expertise",
-    "description": "Proficient in evidence-based assessments and practical implementation of various physiotherapy modalities to ensure optimal patient recovery.",
-    "conditionsTitle": "Areas of Clinical Interest",
-    "cond1": "Orthopedic Care",
-    "cond2": "Neuro-Rehabilitation",
-    "cond3": "Sports Medicine",
-    "cond4": "Spinal Cord Injuries",
-    "cond5": "Stroke Rehabilitation",
-    "cond6": "Geriatric Mobility",
-    "cond7": "Pediatric Conditions",
-    "cond8": "Trauma & Fractures",
-    "cond9": "Post-op Joint Rehab",
-    "cond10": "Peripheral Neuropathy",
-    "proceduresTitle": "Technical Skills & Modalities",
-    "proc1": "Joint Mobilization",
-    "proc2": "Kinesio Taping",
-    "proc3": "Exercise Prescription",
-    "proc4": "Gait Training",
-    "proc5": "Myofascial Release",
-    "proc6": "Electrotherapy (TENS, IFT, US)",
-    "proc7": "Postural Correction",
-    "proc8": "Patient Assessment"
-  },
-  "doctors": {
-    "subtitle": "My Journey",
-    "title": "Professional Profile",
-    "description": "A continuously learning professional dedicated to evidence-based practice and empathetic patient care.",
-    "badge": "Physiotherapist Candidate",
-    "name": "Dr. Shyam Kumar",
-    "role": "Aspiring Physiotherapist",
-    "point1": "Strong foundation in human anatomy and biomechanics",
-    "point2": "Excellent communication and patient management skills",
-    "point3": "Committed to ongoing professional development and learning",
-    "button": "Get In Touch",
-    "homeVisitNote": "Willing to relocate for the right professional opportunity"
-  },
-  "faq": {
-    "title": "Education & Background",
-    "description": "My academic journey, career objectives, and professional qualifications.",
-    "q1": "What is your educational background?",
-    "a1": "I hold a degree in Physiotherapy, equipping me with comprehensive knowledge of rehabilitation science, human anatomy, and clinical assessment.",
-    "q2": "Are you open to relocation?",
-    "a2": "Yes, I am completely open to relocating for the right full-time opportunity or internship that offers valuable clinical exposure and professional growth.",
-    "q3": "What kind of roles are you looking for?",
-    "a3": "I am actively looking for full-time junior therapist roles, clinical internships, and sports physio opportunities where I can utilize my skills to help patients recover.",
-    "q4": "Are you registered with a professional council?",
-    "a4": "Yes, I am committed to ethical clinical practices and maintain all necessary professional registrations and continuous education requirements."
-  },
-  "footer": {
-    "title": "Dr. Shyam Kumar",
-    "description": "A dedicated physiotherapy professional seeking full-time roles and internships to contribute to patient healing and rehabilitation.",
-    "badge": "✓ Ready to Join",
-    "quickLinks": "Quick Links",
-    "linkAbout": "Professional Summary",
-    "linkServices": "Clinical Skills",
-    "linkDoctors": "My Profile",
-    "linkFAQ": "Education Background",
-    "contactTitle": "Contact Information",
-    "address": "Sitamarhi, Bihar, 843302 (Open to Relocate)",
-    "email": "15shyamsah@gmail.com",
-    "call": "Call me for opportunities",
-    "freeConsultation": "Resume Available Upon Request",
-    "copyright": "© {year} Dr. Shyam Kumar. Portfolio."
-  },
-  "resume": {
-    "subtitle": "My Qualifications",
-    "title": "Resume & Experience",
-    "educationTitle": "Academic Qualifications",
-    "edu1Degree": "Bachelor of Physiotherapy (BPT)",
-    "edu1Inst": "Health Dept. Gov. of Bihar",
-    "edu1Year": "2021 - 2025",
-    "edu1Score": "Score: 80%",
-    "edu2Degree": "12th Standard",
-    "edu2Inst": "BSEB Patna",
-    "edu2Year": "2021",
-    "edu2Score": "Score: 64%",
-    "edu3Degree": "10th Standard",
-    "edu3Inst": "BSEB Patna",
-    "edu3Year": "2019",
-    "edu3Score": "Score: 65%",
-    "certTitle": "Other Qualifications",
-    "cert1Name": "CPR Training Program",
-    "cert1Org": "Jay Prabha Medanta Super Specialty Hospital",
-    "expTitle": "Work Experience",
-    "exp1Role": "Physiotherapist",
-    "exp1Duration": "1 Year of Experience"
-  },
-  "testimonials": {
-    "title": "Clinical Rotations & Exposure",
-    "description": "Practical experience gained during various hospital postings, clinical rotations, and academic projects.",
-    "rev1": {
-      "name": "Orthopedics Department",
-      "condition": "Clinical Posting",
-      "comment": "Assisted in the rehabilitation of post-operative orthopedic patients, focusing on early mobilization, joint strengthening, and pain management strategies.",
-      "rating": "5.0"
+    "subtitle": "What we treat",
+    "title": "Physiotherapy services for every stage of recovery",
+    "description": "From a stiff neck to recovery after major surgery, we help you get back to the activities you love.",
+    "ortho": {
+      "title": "Joint & Orthopaedic Pain",
+      "text": "Knee, shoulder, hip and ankle pain, arthritis, frozen shoulder and fracture recovery."
     },
-    "rev2": {
-      "name": "Neurology Ward",
-      "condition": "Clinical Rotation",
-      "comment": "Gained hands-on experience in stroke rehabilitation, helping patients regain mobility and motor control through targeted neuro-facilitation techniques.",
-      "rating": "5.0"
+    "spine": {
+      "title": "Back & Neck Pain",
+      "text": "Slip disc, sciatica, cervical spondylosis, posture-related and long-standing back pain."
     },
-    "rev3": {
-      "name": "Outpatient Clinic (OPD)",
-      "condition": "Internship Posting",
-      "comment": "Conducted detailed patient assessments for musculoskeletal disorders and designed personalized home exercise programs for rapid recovery.",
-      "rating": "4.9"
+    "sports": {
+      "title": "Sports Injuries",
+      "text": "Ligament sprains, muscle strains, tendon pain and a safe return to sport."
     },
-    "rev4": {
-      "name": "Sports Rehabilitation Camp",
-      "condition": "Volunteer Experience",
-      "comment": "Provided on-field assessment, taping, and immediate injury management for athletes during local sports tournaments.",
-      "rating": "5.0"
+    "neuro": {
+      "title": "Neuro Rehabilitation",
+      "text": "Stroke, paralysis, Bell's palsy, Parkinson's and nerve injuries — regain movement and independence."
+    },
+    "postop": {
+      "title": "Post-Surgical Rehab",
+      "text": "Knee and hip replacement, ligament reconstruction and spine surgery rehabilitation."
+    },
+    "geriatric": {
+      "title": "Elderly Care",
+      "text": "Balance, strength and mobility training to prevent falls and stay active."
+    },
+    "pediatric": {
+      "title": "Paediatric Physiotherapy",
+      "text": "Gentle therapy for developmental delay, cerebral palsy and posture in children."
+    },
+    "home": {
+      "title": "Home Physiotherapy",
+      "text": "Full treatment at your doorstep for patients who find it hard to travel."
     }
   },
+  "treatments": {
+    "subtitle": "Our treatments",
+    "title": "Modern techniques, delivered with care",
+    "description": "Each session combines the right hands-on therapy, equipment and exercise for your condition.",
+    "manual": {
+      "title": "Manual Therapy",
+      "text": "Joint mobilisation and soft-tissue techniques to relieve pain and stiffness."
+    },
+    "electro": {
+      "title": "Electrotherapy",
+      "text": "TENS, IFT and therapeutic ultrasound for pain relief and faster healing."
+    },
+    "exercise": {
+      "title": "Exercise Therapy",
+      "text": "Guided strengthening and stretching, plus a home exercise programme."
+    },
+    "taping": {
+      "title": "Kinesio Taping",
+      "text": "Supports muscles and joints while you stay active."
+    },
+    "gait": {
+      "title": "Gait & Balance Training",
+      "text": "Walk safely and confidently again after injury, stroke or surgery."
+    },
+    "posture": {
+      "title": "Posture Correction",
+      "text": "Fix the habits behind desk-job neck and back pain."
+    },
+    "myofascial": {
+      "title": "Myofascial Release",
+      "text": "Releases tight muscles and trigger points that limit movement."
+    },
+    "assessment": {
+      "title": "Detailed Assessment",
+      "text": "Movement, strength and posture testing to plan the right treatment."
+    }
+  },
+  "about": {
+    "subtitle": "Why patients choose us",
+    "title": "Care that is personal, honest and focused on results",
+    "description": "At Ortho Neuro Physiotherapy Clinic & Rehabilitation, every patient is seen one-to-one by a qualified physiotherapist. We take time to listen, explain your condition in simple words and give you a clear plan — so you always know what is happening and why.",
+    "p1": "One-to-one sessions with a qualified physiotherapist",
+    "p2": "Clear explanation of your condition and progress",
+    "p3": "Treatment without medicines or side effects",
+    "p4": "Exercises you can continue at home",
+    "badgeTitle": "Patient-first",
+    "badgeText": "care, every visit",
+    "stepsTitle": "Your first visit, step by step",
+    "step1": {
+      "title": "Book",
+      "text": "Call us or send a booking request online."
+    },
+    "step2": {
+      "title": "Assessment",
+      "text": "We examine you and find the cause of the problem."
+    },
+    "step3": {
+      "title": "Treatment plan",
+      "text": "You get a personal plan and start treatment the same day."
+    },
+    "step4": {
+      "title": "Recovery",
+      "text": "We track your progress until you are back to normal."
+    }
+  },
+  "team": {
+    "subtitle": "Meet our doctors",
+    "title": "Qualified, caring and committed to your recovery",
+    "description": "Our physiotherapists work together on orthopaedic, neurological and sports cases, so you always get the right expertise.",
+    "qualTitle": "Qualifications",
+    "interestsTitle": "Areas of focus",
+    "button": "Book an appointment",
+    "doctors": {
+      "shyam": {
+        "name": "Dr. Shyam Kumar (PT)",
+        "role": "Physiotherapist, BPT",
+        "badge": "Physiotherapist",
+        "bio": "Dr. Shyam Kumar is a BPT-qualified physiotherapist who has worked at Paras HMRI Hospital, Patna, with hands-on experience in orthopaedic and neurological rehabilitation. He focuses on careful assessment, safe exercise-based recovery and helping each patient regain strength, mobility and independence.",
+        "h1": "BPT, AryaBhatta Knowledge University",
+        "h2": "Worked at Paras HMRI Hospital",
+        "h3": "CPR trained, Medanta",
+        "q1": "Bachelor of Physiotherapy (BPT)",
+        "q1Detail": "AryaBhatta Knowledge University · 2021 – 2025 (passed out 2026)",
+        "q2": "CPR Training Programme",
+        "q2Detail": "Jay Prabha Medanta Super Specialty Hospital",
+        "e1": "Physiotherapist",
+        "e1Place": "Paras HMRI Hospital, Patna",
+        "e1Text": "Worked with patients across the hospital's departments: patient assessment, therapeutic exercise, mobility training, post-operative rehabilitation and patient education.",
+        "e1t1": "Physiotherapy OPD",
+        "e1t2": "Orthopaedics",
+        "e1t3": "Neurology",
+        "e1t4": "ICU",
+        "e1t5": "Cardio-pulmonary",
+        "e1t6": "Medical rehab",
+        "e2": "Orthopaedics Department",
+        "e2Place": "Clinical posting · Paras HMRI Hospital",
+        "e2Text": "Rehabilitation of post-operative orthopaedic patients: early mobilisation, joint strengthening and pain management.",
+        "e3": "Neurology Ward",
+        "e3Place": "Clinical rotation · Paras HMRI Hospital",
+        "e3Text": "Stroke rehabilitation, using neuro-facilitation techniques to help patients regain mobility and motor control.",
+        "i1": "Orthopaedic & post-surgical rehab",
+        "i2": "Stroke & neuro rehab",
+        "i3": "Sports injuries",
+        "i4": "Spinal cord injury & neuropathy",
+        "i5": "Cardiopulmonary rehab",
+        "i6": "Geriatric & paediatric care"
+      },
+      "doctor2": {
+        "name": "Doctor's name (to be added)",
+        "role": "Qualification (to be added)",
+        "badge": "Physiotherapist",
+        "bio": "Profile details for our second doctor will be added soon."
+      }
+    },
+    "tabAbout": "About",
+    "tabExperience": "Hospital experience",
+    "tabQualifications": "Qualifications",
+    "expTitle": "Clinical experience",
+    "prev": "Previous doctor",
+    "next": "Next doctor",
+    "comingSoon": "Full profile coming soon."
+  },
+  "facilities": {
+    "subtitle": "Our clinic",
+    "title": "A clean, comfortable space designed for recovery",
+    "description": "Everything you need for effective treatment, under one roof.",
+    "rooms": {
+      "title": "Private treatment area",
+      "text": "Comfortable treatment couches and privacy for every session."
+    },
+    "electro": {
+      "title": "Electrotherapy equipment",
+      "text": "TENS, IFT and ultrasound units for pain management."
+    },
+    "gym": {
+      "title": "Exercise & rehab zone",
+      "text": "Resistance bands, balls and weights for guided rehab."
+    },
+    "hygiene": {
+      "title": "Hygiene first",
+      "text": "Fresh linen and sanitised equipment for every patient."
+    },
+    "home": {
+      "title": "Home visit service",
+      "text": "Portable equipment so treatment can come to you."
+    },
+    "family": {
+      "title": "Family-friendly",
+      "text": "A caring environment for children, adults and the elderly."
+    },
+    "img1": "Physiotherapist treating a patient's shoulder in the clinic",
+    "img2": "Guided rehabilitation exercise with resistance bands",
+    "img3": "Knee and hip mobilisation on a treatment couch"
+  },
+  "testimonials": {
+    "subtitle": "Patient stories",
+    "title": "What our patients say",
+    "description": "Recovery stories from our patients.",
+    "rev1": {
+      "name": "Ramesh P.",
+      "condition": "Lower back pain",
+      "comment": "I had back pain for months and could not sit at work. After a few weeks of treatment and the home exercises, I am finally pain-free. Doctor explains everything very clearly."
+    },
+    "rev2": {
+      "name": "Sunita D.",
+      "condition": "Knee replacement rehab",
+      "comment": "After my knee surgery I was scared to walk. The sessions at home helped me walk confidently again. Very patient and caring."
+    },
+    "rev3": {
+      "name": "Amit K.",
+      "condition": "Sports injury",
+      "comment": "Injured my ankle playing cricket. The treatment and taping got me back on the field quickly, and I learned how to avoid it happening again."
+    },
+    "rev4": {
+      "name": "Meena S.",
+      "condition": "Stroke rehabilitation",
+      "comment": "My father's movement has improved a lot after his stroke. We are thankful for the regular sessions and the guidance for the family."
+    }
+  },
+  "faq": {
+    "subtitle": "FAQs",
+    "title": "Questions patients often ask",
+    "description": "Can't find your answer? Call us — we are happy to help.",
+    "q1": "Do I need a doctor's referral to see a physiotherapist?",
+    "a1": "No. You can book directly with us. If you have reports, X-rays or MRI scans, please bring them to your first visit.",
+    "q2": "What happens during the first visit?",
+    "a2": "We discuss your problem and medical history, do a physical assessment and explain the cause of your pain. Treatment usually starts in the same session, and you leave with a clear plan.",
+    "q3": "How many sessions will I need?",
+    "a3": "It depends on your condition and how long you have had it. Many patients notice improvement within the first few sessions. We will give you an estimate after your assessment.",
+    "q4": "Do you offer home physiotherapy?",
+    "a4": "Yes. We provide home visits for elderly, post-surgery and neurological patients, and anyone who finds it difficult to travel to the clinic.",
+    "q5": "What should I wear?",
+    "a5": "Wear loose, comfortable clothing so the area being treated can be easily examined and moved.",
+    "q6": "How long is a session?",
+    "a6": "A typical session lasts 30 to 45 minutes. The first visit can take a little longer because of the assessment."
+  },
+  "appointment": {
+    "subtitle": "Book an appointment",
+    "title": "Take the first step towards a pain-free life",
+    "description": "Send a request and we will call you back to confirm a time that suits you. For urgent help, call us directly.",
+    "contactTitle": "Visit or contact us",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "addressLabel": "Clinic location",
+    "hoursLabel": "Opening hours",
+    "directions": "Get directions",
+    "mapTitle": "Map showing the location of Ortho Neuro Physiotherapy Clinic & Rehabilitation"
+  },
+  "form": {
+    "title": "Request an appointment",
+    "subtitle": "We will call you back to confirm.",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Your name",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "10-digit mobile number",
+    "ageLabel": "Age",
+    "agePlaceholder": "Age",
+    "dateLabel": "Preferred date",
+    "timeLabel": "Preferred time",
+    "timeMorning": "Morning (8 AM – 12 PM)",
+    "timeAfternoon": "Afternoon (12 PM – 4 PM)",
+    "timeEvening": "Evening (4 PM – 8 PM)",
+    "visitLabel": "Visit type",
+    "visitClinic": "At the clinic",
+    "visitHome": "Home visit",
+    "issueLabel": "What do you need help with?",
+    "issuePlaceholder": "E.g. lower back pain for 2 months, knee surgery rehab…",
+    "submit": "Request Appointment",
+    "sending": "Sending…",
+    "successTitle": "Request received!",
+    "success": "Thank you. We will call you shortly to confirm your appointment.",
+    "error": "Something went wrong. Please call us to book your appointment.",
+    "orCall": "Prefer to talk? Call us at",
+    "privacy": "Your details are only used to arrange your appointment."
+  },
   "modal": {
-    "title": "Get In Touch",
-    "subtitle": "Reach out for job opportunities, internships, or collaborations.",
-    "nameLabel": "Recruiter / Contact Name",
-    "namePlaceholder": "Enter your name or clinic name",
-    "ageLabel": "Location / City",
-    "agePlaceholder": "Enter job location",
-    "issueLabel": "Job Description / Message",
-    "issuePlaceholder": "Briefly describe the opportunity or message",
-    "submit": "Send Message",
-    "sending": "Sending...",
-    "success": "Message sent successfully! I will contact you soon.",
-    "error": "Something went wrong. Please try calling instead.",
-    "orCallUs": "OR call me directly at"
+    "close": "Close"
+  },
+  "cta": {
+    "title": "Don't let pain hold you back",
+    "text": "Book your assessment today and start your recovery with a plan made for you.",
+    "button": "Book Your Appointment"
+  },
+  "footer": {
+    "description": "Personalised, evidence-based physiotherapy and rehabilitation in Sitamarhi, Bihar — at the clinic and at home.",
+    "quickLinks": "Quick links",
+    "servicesTitle": "Services",
+    "contactTitle": "Contact",
+    "hoursTitle": "Opening hours",
+    "copyright": "© {year} Ortho Neuro Physiotherapy Clinic & Rehabilitation. All rights reserved.",
+    "disclaimer": "In a medical emergency, please call 112 or visit your nearest hospital."
+  },
+  "mobileBar": {
+    "call": "Call",
+    "book": "Book Appointment"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "mainNav": "Main",
+    "language": "Choose language",
+    "english": "English",
+    "hindi": "Hindi",
+    "prevReview": "Previous review",
+    "nextReview": "Next review",
+    "reviewSlide": "Review {{index}} of {{slidesLength}}",
+    "goToReview": "Go to review {{index}}",
+    "opensNewTab": "(opens in a new tab)",
+    "quickActions": "Call or book"
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useCallback, useContext, useState } from "react";
 
 interface ModalContextType {
   isConsultationOpen: boolean;
@@ -13,8 +13,8 @@ const ModalContext = createContext<ModalContextType | undefined>(undefined);
 export function ModalProvider({ children }: { children: React.ReactNode }) {
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
 
-  const openConsultation = () => setIsConsultationOpen(true);
-  const closeConsultation = () => setIsConsultationOpen(false);
+  const openConsultation = useCallback(() => setIsConsultationOpen(true), []);
+  const closeConsultation = useCallback(() => setIsConsultationOpen(false), []);
 
   return (
     <ModalContext.Provider value={{ isConsultationOpen, openConsultation, closeConsultation }}>

@@ -1,21 +1,29 @@
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Resume from "@/components/Resume";
+import Highlights from "@/components/Highlights";
 import Services from "@/components/Services";
+import Treatments from "@/components/Treatments";
+import About from "@/components/About";
 import Doctors from "@/components/Doctors";
-import FAQ from "@/components/FAQ";
+import Facilities from "@/components/Facilities";
 import Testimonials from "@/components/Testimonials";
+import FAQ from "@/components/FAQ";
+import CallToAction from "@/components/CallToAction";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <div className="w-full">
+    <>
       <Hero />
-      <Doctors />
-      <About />
+      <Highlights />
       <Services />
-      <Resume />
+      <Treatments />
+      <About />
+      <Doctors />
+      <Facilities />
       <Testimonials />
+      <CallToAction />
       <FAQ />
-    </div>
+      <Contact />
+    </>
   );
 }

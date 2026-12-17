@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ortho Neuro Physiotherapy Clinic & Rehabilitation – website
 
-## Getting Started
+Single-page clinic website (Next.js 16, React 19, Tailwind CSS 4) in English and Hindi.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to edit things
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Clinic name, phone, email, address, opening hours, map location, website URL | `src/config/clinic.ts` |
+| Doctors shown in the team section (photo, qualifications) | `src/config/content.ts` (`DOCTORS`) + `team.doctors` in the locale files |
+| All page text (English / Hindi) | `src/locales/en.json`, `src/locales/hi.json` |
+| Theme colours (logo green `primary-*`, logo gold `accent-*`) | `src/app/globals.css` |
+| Logo / favicon | `public/images/logo.png` (full logo), `public/images/logo-mark.png` (emblem), `src/app/icon.png`, `src/app/apple-icon.png` |
+| Page sections and their order | `src/app/page.tsx` |
+| SEO: title, description, keywords | `src/app/layout.tsx` |
+| SEO: structured data (clinic, physiotherapist, FAQ) | `src/components/StructuredData.tsx` |
+| Social share image, sitemap, robots | `src/app/opengraph-image.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Appointment requests from the booking form are emailed through [FormSubmit](https://formsubmit.co) to the address in `clinic.bookingEndpoint`. The first submission sends a confirmation email that must be accepted once.
 
-## Learn More
+## Before going live
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Site address: on Netlify it is picked up automatically (Netlify's `URL`, i.e. the custom domain once one is set). To force one, add `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) in Netlify → Site configuration → Environment variables. Used for canonical links, sitemap, link previews and JSON-LD.
+- Google Search Console: add the site, choose the "HTML tag" method and put only the `content` value in a Netlify environment variable `GOOGLE_SITE_VERIFICATION`, redeploy, then submit `/sitemap.xml`.
+- Create a Google Business Profile for the clinic with the same name, address, phone and hours as the site: it matters more for "physiotherapist near me" searches than anything on the page.
+- Opening times: every day, 8 AM – 8 PM (`clinic.hours` and `common.hours*` in both locale files).
+- Second doctor (hidden for now): fill in `team.doctors.doctor2` in both locale files, add a photo, then remove `hidden` and `placeholder` from its entry in `DOCTORS` (`src/config/content.ts`).
+- Replace the sample patient reviews in `testimonials` (both locale files) with real ones, used with the patients' permission.

@@ -1,22 +1,65 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
-  
+  /* Primary: deep clinic green, from the Ortho Neuro logo background */
+  --color-primary-50: #eef6f3;
+  --color-primary-100: #d5e9e2;
+  --color-primary-200: #abd3c5;
+  --color-primary-300: #79b5a1;
+  --color-primary-400: #4f9580;
+  --color-primary-500: #357a66;
+  --color-primary-600: #2a6352;
+  --color-primary-700: #245245;
+  --color-primary-800: #1f4439;
+  --color-primary-900: #1a3830;
+  --color-primary-950: #0f231e;
+
+  /* Accent: warm gold, from the Ortho Neuro logo emblem (600+ keep white text readable) */
+  --color-accent-50: #fbf7f0;
+  --color-accent-100: #f5ecdb;
+  --color-accent-200: #ead6b4;
+  --color-accent-300: #ddbb86;
+  --color-accent-400: #cfa262;
+  --color-accent-500: #b8864a;
+  --color-accent-600: #9a6a36;
+  --color-accent-700: #82572e;
+  --color-accent-800: #6b4729;
+  --color-accent-900: #573a24;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
   body {
-    @apply bg-slate-50 text-slate-900;
+    @apply bg-white text-slate-900;
+  }
+
+  /* Visible keyboard focus everywhere (mouse clicks don't show it). Gold reads on both white and dark green. */
+  :focus-visible {
+    outline: 3px solid var(--color-accent-500);
+    outline-offset: 3px;
+  }
+  /* Programmatic focus targets (e.g. <main tabindex="-1"> after "Skip to content") need no ring. */
+  [tabindex="-1"]:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* Respect the "reduce motion" setting: no smooth scrolling, pulsing or sliding animations. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
