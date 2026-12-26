@@ -101,13 +101,53 @@ function DoctorCard({ doctor }: { doctor: Doctor }) {
       </div>
 
       {/* Details */}
-      <div className="p-6 sm:p-8 lg:p-10 flex flex-col min-h-0">
-        <h3 className="text-2xl md:text-3xl font-extrabold text-primary-950 tracking-tight">{k("name")}</h3>
+      <div className="relative overflow-hidden p-6 sm:p-8 lg:p-10 flex flex-col min-h-0">
+        {/* Modern architectural grid boxes background */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div
+            className="absolute inset-0"
+            style={{
+              maskImage: "radial-gradient(ellipse 90% 90% at 85% 25%, #000 35%, transparent 100%)",
+              WebkitMaskImage: "radial-gradient(ellipse 90% 90% at 85% 25%, #000 35%, transparent 100%)",
+            }}
+          >
+            <div className="absolute inset-y-0 right-0 w-[1056px]">
+              <div
+                className="absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to left, rgba(31, 68, 57, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 68, 57, 0.06) 1px, transparent 1px)",
+                  backgroundSize: "44px 44px",
+                  backgroundPosition: "right top",
+                }}
+              />
+              <div
+                className="absolute inset-0 opacity-75"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to left, rgba(184, 134, 74, 0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(184, 134, 74, 0.065) 1px, transparent 1px)",
+                  backgroundSize: "176px 176px",
+                  backgroundPosition: "right top",
+                }}
+              />
+              {/* Tinted cells snapped to the 44px right-top grid */}
+              <span className="absolute top-[44px] right-[44px] w-[44px] h-[44px] bg-primary-100/65" />
+              <span className="absolute top-[88px] right-[132px] w-[44px] h-[44px] bg-accent-100/75" />
+              <span className="absolute top-[396px] right-[88px] w-[44px] h-[44px] bg-primary-100/55" />
+              <span className="absolute top-[440px] right-[176px] w-[44px] h-[44px] bg-accent-100/60" />
+            </div>
+          </div>
+          <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-accent-100/45 blur-3xl" />
+          <div className="absolute -bottom-24 right-10 w-64 h-64 rounded-full bg-primary-100/40 blur-3xl" />
+        </div>
+
+        <div className="relative z-10 flex flex-col flex-1 min-h-0">
+          <h3 className="text-2xl md:text-3xl font-extrabold text-primary-950 tracking-tight">{k("name")}</h3>
         <p className="text-accent-700 font-semibold mt-1 mb-5">{k("role")}</p>
 
         {/* Tabs */}
         {tabs.length > 1 && (
-          <div role="tablist" aria-label={k("name")} className="flex gap-1 p-1 bg-slate-100 rounded-full mb-5 overflow-x-auto [scrollbar-width:none]">
+          <div role="tablist" aria-label={k("name")} className="flex gap-1 p-1 bg-slate-100 rounded-full mb-5 overflow-x-auto">
             {tabs.map((tb) => (
               <button
                 key={tb.id}
@@ -134,7 +174,7 @@ function DoctorCard({ doctor }: { doctor: Doctor }) {
           id={panelId(tab)}
           aria-labelledby={tabs.length > 1 ? tabId(tab) : undefined}
           tabIndex={0}
-          className="flex-1 min-h-0 lg:overflow-y-auto lg:pr-2 [scrollbar-width:thin]"
+          className="flex-1 min-h-0 lg:overflow-y-auto lg:pr-2"
         >
           {tab === "about" && (
             <div>
@@ -225,6 +265,7 @@ function DoctorCard({ doctor }: { doctor: Doctor }) {
             <Phone size={16} aria-hidden="true" />
             {t("common.callNow")}
           </a>
+        </div>
         </div>
       </div>
     </article>

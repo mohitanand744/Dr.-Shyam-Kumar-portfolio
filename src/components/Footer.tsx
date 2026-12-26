@@ -29,7 +29,7 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="#faq" className="hover:text-accent-300 transition-colors">{t("faq.subtitle")}</Link>
+                <Link href="/#faq" className="hover:text-accent-300 transition-colors">{t("faq.subtitle")}</Link>
               </li>
             </ul>
           </nav>
@@ -39,7 +39,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {SERVICE_KEYS.slice(0, 6).map((k) => (
                 <li key={k}>
-                  <Link href="#services" className="hover:text-accent-300 transition-colors">{t(`services.${k}.title`)}</Link>
+                  <Link href={`/services/${k}`} className="hover:text-accent-300 transition-colors">{t(`services.${k}.title`)}</Link>
                 </li>
               ))}
             </ul>

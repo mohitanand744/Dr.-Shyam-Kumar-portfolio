@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 import BookingForm from "@/components/BookingForm";
 import { LogoMark } from "@/components/Logo";
+import FormBackdrop from "@/components/FormBackdrop";
+import { EASE_SMOOTH } from "@/components/MotionPrimitives";
 
 /** Appointment booking popup, opened from any "Book Appointment" button. */
 export default function ConsultationModal() {
@@ -63,45 +66,61 @@ export default function ConsultationModal() {
     };
   }, [isConsultationOpen, closeConsultation]);
 
-  if (!isConsultationOpen) return null;
-
   return (
-    <div
-      ref={overlayRef}
-      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-6 bg-primary-950/60 backdrop-blur-sm"
-      onClick={closeConsultation}
-    >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="booking-modal-title"
-        className="relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-white rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="h-1.5 w-full bg-gradient-to-r from-primary-800 to-accent-500" aria-hidden="true" />
-        <button
-          type="button"
+    <AnimatePresence>
+      {isConsultationOpen && (
+        <motion.div
+          key="consultation-overlay"
+          ref={overlayRef}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+          className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-6 bg-primary-950/60 backdrop-blur-sm"
           onClick={closeConsultation}
-          aria-label={t("modal.close")}
-          className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 text-slate-500 hover:text-primary-800 hover:bg-primary-50 transition-colors"
         >
-          <X size={20} aria-hidden="true" />
-        </button>
+          <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="booking-modal-title"
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ duration: 0.26, ease: EASE_SMOOTH }}
+            className="relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto overscroll-contain bg-white rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+        <div className="relative overflow-hidden min-h-full">
+          <FormBackdrop />
+          <div className="relative z-10">
+            <div className="h-1.5 w-full bg-gradient-to-r from-primary-800 to-accent-500" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={closeConsultation}
+              aria-label={t("modal.close")}
+              className="absolute top-5 right-5 p-2 rounded-full bg-white/80 backdrop-blur-xs text-slate-500 hover:text-primary-800 hover:bg-primary-50 transition-colors"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
 
-        <div className="p-6 sm:p-9">
-          <div className="flex items-center gap-3 mb-6 pr-10">
-            <LogoMark className="w-11 h-11 shrink-0" />
-            <div>
-              <h2 id="booking-modal-title" className="text-2xl font-extrabold text-primary-950 tracking-tight">
-                {t("form.title")}
-              </h2>
-              <p className="text-slate-500 text-sm">{t("form.subtitle")}</p>
+            <div className="p-6 sm:p-9">
+              <div className="flex items-center gap-3 mb-6 pr-10">
+                <LogoMark className="w-11 h-11 shrink-0" />
+                <div>
+                  <h2 id="booking-modal-title" className="text-2xl font-extrabold text-primary-950 tracking-tight">
+                    {t("form.title")}
+                  </h2>
+                  <p className="text-slate-500 text-sm">{t("form.subtitle")}</p>
+                </div>
+              </div>
+              <BookingForm idPrefix="modal" />
             </div>
           </div>
-          <BookingForm idPrefix="modal" />
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

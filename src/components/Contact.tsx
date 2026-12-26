@@ -5,6 +5,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import { clinic, mapEmbedUrl, directionsUrl } from "@/config/clinic";
 import SectionHeading from "@/components/SectionHeading";
 import BookingForm from "@/components/BookingForm";
+import FormBackdrop from "@/components/FormBackdrop";
+import { FadeIn } from "@/components/MotionPrimitives";
 
 /** Appointment booking, contact details, opening hours and map. */
 export default function Contact() {
@@ -26,16 +28,19 @@ export default function Contact() {
           description={t("appointment.description")}
         />
 
-        <div className="grid lg:grid-cols-2 gap-8 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 items-stretch">
           {/* Booking form */}
-          <div id="appointment" className="bg-white rounded-[2rem] shadow-xl border border-slate-100 p-6 sm:p-9">
-            <h3 className="text-2xl font-extrabold text-primary-950 mb-1">{t("form.title")}</h3>
-            <p className="text-slate-500 mb-6">{t("form.subtitle")}</p>
-            <BookingForm idPrefix="contact" />
-          </div>
+          <FadeIn className="relative h-full overflow-hidden bg-white rounded-[2rem] shadow-xl border border-slate-100 p-6 sm:p-9">
+            <FormBackdrop />
+            <div id="appointment" className="relative z-10">
+              <h3 className="text-2xl font-extrabold text-primary-950 mb-1">{t("form.title")}</h3>
+              <p className="text-slate-500 mb-6">{t("form.subtitle")}</p>
+              <BookingForm idPrefix="contact" />
+            </div>
+          </FadeIn>
 
           {/* Details + map */}
-          <div className="space-y-6">
+          <FadeIn delay={0.1} className="flex flex-col gap-6 h-full">
             <div className="bg-primary-900 text-white rounded-[2rem] p-7 sm:p-9 shadow-xl">
               <h3 className="text-xl font-bold mb-6">{t("appointment.contactTitle")}</h3>
               <ul className="space-y-5">
@@ -67,11 +72,11 @@ export default function Contact() {
               </ul>
             </div>
 
-            <div className="rounded-[2rem] overflow-hidden shadow-xl border border-slate-100 bg-white">
+            <div className="flex flex-col flex-1 rounded-[2rem] overflow-hidden shadow-xl border border-slate-100 bg-white">
               <iframe
                 src={mapEmbedUrl}
                 title={t("appointment.mapTitle")}
-                className="w-full h-72 border-0"
+                className="w-full h-72 lg:h-full lg:min-h-72 flex-1 border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -93,7 +98,7 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

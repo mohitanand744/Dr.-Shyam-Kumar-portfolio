@@ -13,9 +13,9 @@ export const clinic = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL as string,
   phone: "+91 73689 35837",
   phoneRaw: "+917368935837",
-  email: "15shyamsah@gmail.com",
+  email: "orthoneuroclinic15@gmail.com",
   /** Booking requests are emailed here through FormSubmit. */
-  bookingEndpoint: "https://formsubmit.co/ajax/15shyamsah@gmail.com",
+  bookingEndpoint: "https://formsubmit.co/ajax/orthoneuroclinic15@gmail.com",
   address: {
     street: "Opposite South Gate of Sadar Hospital, Beside Durga Mandir, Bata Gali",
     locality: "Sitamarhi",
@@ -34,3 +34,5 @@ export const clinic = {
 
 export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(clinic.mapQuery)}&output=embed`;
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(clinic.mapQuery)}`;
+export const whatsappUrl = (message?: string) =>
+  `https://wa.me/${clinic.phoneRaw.replace(/\D/g, "")}${message ? `?text=${encodeURIComponent(message)}` : ""}`;

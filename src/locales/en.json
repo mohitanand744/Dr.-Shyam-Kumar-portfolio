@@ -8,6 +8,7 @@
     "bookAppointment": "Book Appointment",
     "callNow": "Call Now",
     "learnMore": "Learn more",
+    "readMore": "Read More",
     "clinicFullName": "Ortho Neuro Physiotherapy Clinic & Rehabilitation",
     "hoursNote": "Open 7 days a week, Sundays included. Home visits by appointment.",
     "addressShort": "Near Sadar Hospital, Sitamarhi"
@@ -262,6 +263,26 @@
       "name": "Meena S.",
       "condition": "Stroke rehabilitation",
       "comment": "My father's movement has improved a lot after his stroke. We are thankful for the regular sessions and the guidance for the family."
+    },
+    "rev5": {
+      "name": "Rajesh M.",
+      "condition": "Frozen shoulder",
+      "comment": "I could barely lift my right arm to comb my hair. Within a month of manual therapy and stretching here, my shoulder mobility is almost completely back."
+    },
+    "rev6": {
+      "name": "Priya R.",
+      "condition": "Cervical spondylosis",
+      "comment": "Constant neck pain and tingling in my hand made desk work miserable. Dr. Shyam's posture corrections and therapy sessions gave me lasting relief without painkillers."
+    },
+    "rev7": {
+      "name": "Harish V.",
+      "condition": "Elderly balance care",
+      "comment": "After a minor fall, my mother lost confidence walking at home. The gentle home-visit balance training made her steady, active, and smiling again."
+    },
+    "rev8": {
+      "name": "Vikash T.",
+      "condition": "Sciatica relief",
+      "comment": "Shooting pain down my left leg kept me awake every night. The clinic is very clean, sessions are never rushed, and the exercises genuinely fixed the root cause."
     }
   },
   "faq": {
@@ -297,11 +318,11 @@
     "title": "Request an appointment",
     "subtitle": "We will call you back to confirm.",
     "nameLabel": "Full name",
-    "namePlaceholder": "Your name",
+    "namePlaceholder": "Enter your full name",
     "phoneLabel": "Phone number",
-    "phonePlaceholder": "10-digit mobile number",
+    "phonePlaceholder": "Enter your phone number",
     "ageLabel": "Age",
-    "agePlaceholder": "Age",
+    "agePlaceholder": "Enter your age",
     "dateLabel": "Preferred date",
     "timeLabel": "Preferred time",
     "timeMorning": "Morning (8 AM – 12 PM)",
@@ -311,7 +332,7 @@
     "visitClinic": "At the clinic",
     "visitHome": "Home visit",
     "issueLabel": "What do you need help with?",
-    "issuePlaceholder": "E.g. lower back pain for 2 months, knee surgery rehab…",
+    "issuePlaceholder": "Enter what you need help with",
     "submit": "Request Appointment",
     "sending": "Sending…",
     "successTitle": "Request received!",
@@ -322,6 +343,24 @@
   },
   "modal": {
     "close": "Close"
+  },
+  "callback": {
+    "title": "Need a quick callback?",
+    "subtitle": "Share your mobile number and our clinic will call you back shortly.",
+    "phoneLabel": "Mobile number",
+    "phonePlaceholder": "Enter your mobile number",
+    "submit": "Request Free Callback",
+    "sending": "Sending…",
+    "successTitle": "Thank you!",
+    "successText": "We received your number and will call you back shortly.",
+    "error": "Something went wrong. Please call us at",
+    "privacy": "No spam. Used only to arrange your callback.",
+    "dismiss": "No thanks, I'm just browsing",
+    "orCall": "Or call us directly:",
+    "iconLabel": "Request a quick callback",
+    "bubbleTitle": "Quick callback available here",
+    "bubbleText": "Tap anytime to share your number",
+    "bubbleDismiss": "Dismiss message"
   },
   "cta": {
     "title": "Don't let pain hold you back",
@@ -340,6 +379,13 @@
   "mobileBar": {
     "call": "Call",
     "book": "Book Appointment"
+  },
+  "whatsapp": {
+    "label": "Chat on WhatsApp",
+    "message": "Hello, I would like to book a physiotherapy appointment at Ortho Neuro Physiotherapy Clinic.",
+    "bubbleTitle": "We're available on WhatsApp",
+    "bubbleText": "Message us for quick booking or queries",
+    "dismiss": "Dismiss message"
   },
   "a11y": {
     "skipToContent": "Skip to main content",

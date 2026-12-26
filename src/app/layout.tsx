@@ -4,11 +4,15 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ConsultationModal from "@/components/ConsultationModal";
+import CallbackPopup from "@/components/CallbackPopup";
 import MobileActionBar from "@/components/MobileActionBar";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import StructuredData from "@/components/StructuredData";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import SkipLink from "@/components/SkipLink";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ModalProvider } from "@/context/ModalContext";
+import { MotionProvider } from "@/components/MotionPrimitives";
 import { clinic } from "@/config/clinic";
 
 const inter = Inter({
@@ -88,19 +92,24 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans antialiased min-h-screen flex flex-col`}>
-        <LanguageProvider>
-          <ModalProvider>
-            <SkipLink />
-            <Navbar />
-            <main id="main" tabIndex={-1} className="flex-grow">
-              {children}
-            </main>
-            <Footer />
-            <MobileActionBar />
-            <ConsultationModal />
-          </ModalProvider>
-        </LanguageProvider>
+        <MotionProvider>
+          <LanguageProvider>
+            <ModalProvider>
+              <SkipLink />
+              <Navbar />
+              <main id="main" tabIndex={-1} className="flex-grow">
+                {children}
+              </main>
+              <Footer />
+              <MobileActionBar />
+              <WhatsAppButton />
+              <ConsultationModal />
+              <CallbackPopup />
+            </ModalProvider>
+          </LanguageProvider>
+        </MotionProvider>
         <StructuredData />
+        <GoogleAnalytics />
       </body>
     </html>
   );

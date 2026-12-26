@@ -47,6 +47,42 @@
   [tabindex="-1"]:focus:not(:focus-visible) {
     outline: none;
   }
+
+  /* Restore pointer cursor on buttons (Tailwind v4 defaults buttons to cursor: default) */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Modern thin scrollbar matching the clinic palette across all scrollable elements */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-primary-300);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-primary-600);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-primary-300) transparent;
+    }
+  }
 }
 
 /* Respect the "reduce motion" setting: no smooth scrolling, pulsing or sliding animations. */

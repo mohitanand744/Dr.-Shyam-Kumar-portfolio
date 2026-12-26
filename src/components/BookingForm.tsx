@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Send, CheckCircle2, Phone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { clinic } from "@/config/clinic";
+import { submitBookingRequest } from "@/lib/booking";
 
 const EMPTY = { name: "", phone: "", age: "", date: "", time: "", visit: "clinic", issue: "" };
 
@@ -39,23 +40,15 @@ export default function BookingForm({ idPrefix, onSuccess }: BookingFormProps) {
     if (honey) return;
     setStatus("sending");
     try {
-      const res = await fetch(clinic.bookingEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `New appointment request: ${data.name}`,
-          _template: "table",
-          _captcha: "false",
-          Name: data.name,
-          Phone: data.phone,
-          Age: data.age,
-          "Preferred date": data.date,
-          "Preferred time": data.time ? t(`form.time${data.time}`) : "",
-          "Visit type": data.visit === "home" ? "Home visit" : "At the clinic",
-          Concern: data.issue,
-        }),
+      await submitBookingRequest({
+        name: data.name,
+        phone: data.phone,
+        age: data.age,
+        date: data.date,
+        time: data.time ? t(`form.time${data.time}`) : "",
+        visit: data.visit === "home" ? "Home visit" : "At the clinic",
+        issue: data.issue,
       });
-      if (!res.ok) throw new Error(`Booking request failed with status ${res.status}`);
       setStatus("success");
       setData(EMPTY);
       onSuccess?.();

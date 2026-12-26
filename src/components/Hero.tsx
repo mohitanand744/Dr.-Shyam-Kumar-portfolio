@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "motion/react";
 import { ArrowRight, CheckCircle2, Phone, CalendarCheck, Leaf } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 import { clinic } from "@/config/clinic";
+import { EASE_SMOOTH } from "@/components/MotionPrimitives";
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -20,28 +22,48 @@ export default function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Text */}
           <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-50 text-accent-800 text-sm font-semibold border border-accent-100 mb-6">
+            <motion.span
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-50 text-accent-800 text-sm font-semibold border border-accent-100 mb-6"
+            >
               <span className="relative flex h-2 w-2">
                 <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-500" />
               </span>
               {t("hero.badge")}
-            </span>
+            </motion.span>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary-950 leading-[1.08] tracking-tight mb-6">
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: EASE_SMOOTH }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary-950 leading-[1.08] tracking-tight mb-6"
+            >
               <span className="block text-sm sm:text-base font-bold uppercase tracking-[0.15em] text-primary-700 leading-normal mb-3">
                 {t("hero.headingKicker")}
               </span>
               {t("hero.heading1")}
               <br />
               <span className="text-accent-600">{t("hero.heading2")}</span>
-            </h1>
+            </motion.h1>
 
-            <p className="text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16, ease: EASE_SMOOTH }}
+              className="text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0"
+            >
               {t("hero.description")}
-            </p>
+            </motion.p>
 
-            <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-8">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24, ease: EASE_SMOOTH }}
+              className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-8"
+            >
               <button
                 type="button"
                 onClick={openConsultation}
@@ -58,20 +80,30 @@ export default function Hero() {
                 <Phone size={18} className="text-accent-600" aria-hidden="true" />
                 {clinic.phone}
               </a>
-            </div>
+            </motion.div>
 
-            <ul className="flex flex-wrap gap-x-6 gap-y-3 justify-center lg:justify-start text-sm font-semibold text-slate-700">
+            <motion.ul
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.32, ease: EASE_SMOOTH }}
+              className="flex flex-wrap gap-x-6 gap-y-3 justify-center lg:justify-start text-sm font-semibold text-slate-700"
+            >
               {["hero.trust1", "hero.trust2", "hero.trust3"].map((k) => (
                 <li key={k} className="flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-accent-600" aria-hidden="true" />
                   {t(k)}
                 </li>
               ))}
-            </ul>
+            </motion.ul>
           </div>
 
           {/* Image */}
-          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.14, ease: EASE_SMOOTH }}
+            className="relative mx-auto w-full max-w-xl lg:max-w-none"
+          >
             <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.5rem] bg-primary-800" aria-hidden="true" />
             <div className="relative aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white">
               <Image
@@ -85,7 +117,15 @@ export default function Hero() {
               />
             </div>
 
-            <div className="absolute -bottom-6 left-4 sm:-left-6 bg-white rounded-2xl shadow-xl border border-slate-100 p-4 flex items-center gap-3 max-w-[15rem]">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: [0, -6, 0] }}
+              transition={{
+                opacity: { duration: 0.5, delay: 0.42, ease: EASE_SMOOTH },
+                y: { duration: 5, delay: 0.9, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute -bottom-6 left-4 sm:-left-6 bg-white rounded-2xl shadow-xl border border-slate-100 p-4 flex items-center gap-3 max-w-[15rem]"
+            >
               <div className="w-11 h-11 rounded-xl bg-accent-50 text-accent-600 flex items-center justify-center shrink-0">
                 <CalendarCheck size={22} aria-hidden="true" />
               </div>
@@ -93,9 +133,17 @@ export default function Hero() {
                 <p className="font-bold text-primary-950 text-sm">{t("hero.cardTitle")}</p>
                 <p className="text-xs text-slate-500">{t("hero.cardText")}</p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="hidden sm:flex absolute -top-5 right-4 lg:-right-4 bg-white rounded-2xl shadow-xl border border-slate-100 p-4 items-center gap-3 max-w-[15rem]">
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: [0, 6, 0] }}
+              transition={{
+                opacity: { duration: 0.5, delay: 0.5, ease: EASE_SMOOTH },
+                y: { duration: 5.5, delay: 1.1, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="hidden sm:flex absolute -top-5 right-4 lg:-right-4 bg-white rounded-2xl shadow-xl border border-slate-100 p-4 items-center gap-3 max-w-[15rem]"
+            >
               <div className="w-11 h-11 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center shrink-0">
                 <Leaf size={22} aria-hidden="true" />
               </div>
@@ -103,8 +151,8 @@ export default function Hero() {
                 <p className="font-bold text-primary-950 text-sm">{t("hero.card2Title")}</p>
                 <p className="text-xs text-slate-500">{t("hero.card2Text")}</p>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

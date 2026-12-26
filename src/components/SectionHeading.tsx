@@ -1,3 +1,7 @@
+"use client";
+
+import { FadeIn } from "@/components/MotionPrimitives";
+
 interface SectionHeadingProps {
   eyebrow: string;
   title: string;
@@ -12,7 +16,7 @@ export default function SectionHeading({ eyebrow, title, description, align = "c
   const centered = align === "center";
   const dark = tone === "dark";
   return (
-    <div className={`${centered ? "text-center mx-auto" : ""} max-w-3xl mb-12 md:mb-16`}>
+    <FadeIn className={`${centered ? "text-center mx-auto" : ""} max-w-3xl mb-12 md:mb-16`}>
       <p className={`inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.15em] mb-3 ${dark ? "text-accent-300" : "text-accent-700"}`}>
         <span className={`h-0.5 w-6 rounded-full ${dark ? "bg-accent-300" : "bg-accent-500"}`} aria-hidden="true" />
         {eyebrow}
@@ -21,6 +25,6 @@ export default function SectionHeading({ eyebrow, title, description, align = "c
         {title}
       </h2>
       {description && <p className={`text-lg leading-relaxed ${dark ? "text-primary-100" : "text-slate-600"}`}>{description}</p>}
-    </div>
+    </FadeIn>
   );
 }

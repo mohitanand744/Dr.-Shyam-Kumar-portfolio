@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Hand, Zap, Dumbbell, Bandage, Footprints, PersonStanding, Waves, ClipboardCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import SectionHeading from "@/components/SectionHeading";
+import { FadeIn, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
 
 const ITEMS = [
   { key: "assessment", Icon: ClipboardCheck },
@@ -33,7 +34,7 @@ export default function Treatments() {
               title={t("treatments.title")}
               description={t("treatments.description")}
             />
-            <div className="relative aspect-square max-w-md rounded-[2rem] overflow-hidden border-4 border-primary-700 shadow-2xl">
+            <FadeIn delay={0.1} className="relative aspect-square max-w-md rounded-[2rem] overflow-hidden border-4 border-primary-700 shadow-2xl">
               <Image
                 src="/images/therapy_session.png"
                 alt={t("facilities.img1")}
@@ -41,12 +42,14 @@ export default function Treatments() {
                 sizes="(min-width: 1024px) 40vw, 90vw"
                 className="object-cover"
               />
-            </div>
+            </FadeIn>
           </div>
 
-          <ul className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <StaggerGroup as="ul" stagger={0.05} className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
             {ITEMS.map(({ key, Icon }) => (
-              <li
+              <StaggerItem
+                as="li"
+                hoverLift
                 key={key}
                 className="group rounded-3xl p-6 bg-primary-800/60 border border-primary-700 hover:bg-primary-800 hover:border-accent-400/50 transition-colors"
               >
@@ -55,9 +58,9 @@ export default function Treatments() {
                 </div>
                 <h3 className="text-lg font-bold text-white mb-1.5">{t(`treatments.${key}.title`)}</h3>
                 <p className="text-primary-100/80 text-[0.95rem] leading-relaxed">{t(`treatments.${key}.text`)}</p>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGroup>
         </div>
       </div>
     </section>
