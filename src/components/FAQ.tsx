@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronDown, Phone } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { clinic } from "@/config/clinic";
 import SectionHeading from "@/components/SectionHeading";
-import { EASE_SMOOTH, FadeIn, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
+import { EASE_SMOOTH, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
 import { FAQ_COUNT } from "@/config/content";
 
 export default function FAQ() {
@@ -46,22 +45,6 @@ export default function FAQ() {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
             <SectionHeading id="faq-title" align="left" eyebrow={t("faq.subtitle")} title={t("faq.title")} description={t("faq.description")} />
-            <FadeIn delay={0.1} className="-mt-4 flex flex-col items-start gap-2.5">
-              <a
-                href={`tel:${clinic.phoneRaw}`}
-                className="inline-flex items-center gap-3 bg-primary-50 hover:bg-primary-100 text-primary-900 px-5 py-3 rounded-full font-bold transition-colors whitespace-nowrap"
-              >
-                <Phone size={18} className="text-accent-600" aria-hidden="true" />
-                {clinic.phone}
-              </a>
-              <a
-                href={`tel:${clinic.phone2Raw}`}
-                className="inline-flex items-center gap-3 bg-primary-50 hover:bg-primary-100 text-primary-900 px-5 py-3 rounded-full font-bold transition-colors whitespace-nowrap"
-              >
-                <Phone size={18} className="text-accent-600" aria-hidden="true" />
-                {clinic.phone2}
-              </a>
-            </FadeIn>
           </div>
 
           <StaggerGroup stagger={0.05} className="lg:col-span-8 space-y-3">
