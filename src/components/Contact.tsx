@@ -13,7 +13,6 @@ export default function Contact() {
   const { t } = useLanguage();
 
   const details = [
-    { Icon: Phone, label: t("appointment.phoneLabel"), value: clinic.phone, href: `tel:${clinic.phoneRaw}` },
     { Icon: Mail, label: t("appointment.emailLabel"), value: clinic.email, href: `mailto:${clinic.email}` },
     { Icon: MapPin, label: t("appointment.addressLabel"), value: t("common.address") },
   ];
@@ -44,6 +43,18 @@ export default function Contact() {
             <div className="bg-primary-900 text-white rounded-[2rem] p-7 sm:p-9 shadow-xl">
               <h3 className="text-xl font-bold mb-6">{t("appointment.contactTitle")}</h3>
               <ul className="space-y-5">
+                <li className="flex gap-4">
+                  <span className="w-11 h-11 rounded-xl bg-white/10 text-accent-300 flex items-center justify-center shrink-0">
+                    <Phone size={20} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-primary-200">{t("appointment.phoneLabel")}</span>
+                    <span className="flex flex-col gap-0.5">
+                      <a href={`tel:${clinic.phoneRaw}`} className="font-semibold text-white hover:text-accent-200">{clinic.phone}</a>
+                      <a href={`tel:${clinic.phone2Raw}`} className="font-semibold text-white hover:text-accent-200">{clinic.phone2}</a>
+                    </span>
+                  </span>
+                </li>
                 {details.map(({ Icon, label, value, href }) => (
                   <li key={label} className="flex gap-4">
                     <span className="w-11 h-11 rounded-xl bg-white/10 text-accent-300 flex items-center justify-center shrink-0">

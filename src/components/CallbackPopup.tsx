@@ -268,6 +268,8 @@ export default function CallbackPopup() {
                         <p role="alert" className="text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-100 rounded-xl px-4 py-2.5">
                           {t("callback.error")}{" "}
                           <a href={`tel:${clinic.phoneRaw}`} className="underline">{clinic.phone}</a>
+                          {" / "}
+                          <a href={`tel:${clinic.phone2Raw}`} className="underline">{clinic.phone2}</a>
                         </p>
                       )}
 
@@ -290,10 +292,17 @@ export default function CallbackPopup() {
                     <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col items-center gap-2">
                       <p className="text-xs text-slate-500">
                         {t("callback.orCall")}{" "}
-                        <a href={`tel:${clinic.phoneRaw}`} className="inline-flex items-center gap-1 font-bold text-primary-800 hover:text-accent-700">
+                      <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+                        <a href={`tel:${clinic.phoneRaw}`} className="inline-flex items-center gap-1 font-bold text-primary-800 hover:text-accent-700 whitespace-nowrap">
                           <Phone size={12} aria-hidden="true" />
                           {clinic.phone}
                         </a>
+                        <span className="text-slate-300" aria-hidden="true">/</span>
+                        <a href={`tel:${clinic.phone2Raw}`} className="inline-flex items-center gap-1 font-bold text-primary-800 hover:text-accent-700 whitespace-nowrap">
+                          <Phone size={12} aria-hidden="true" />
+                          {clinic.phone2}
+                        </a>
+                      </span>
                       </p>
                       <button
                         type="button"
@@ -314,7 +323,7 @@ export default function CallbackPopup() {
 
       {/* Docked Quick Callback icon + 5-second speech bubble above the WhatsApp icon */}
       {showFloatingIcon && !isOpen && !isConsultationOpen && (
-        <div className="pointer-events-none fixed right-4 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-[5.75rem] z-40 flex items-center gap-3">
+        <div className="pointer-events-none fixed right-4 bottom-[calc(8.75rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-[5.75rem] z-40 flex items-center gap-3">
           <AnimatePresence>
             {showBubble && (
               <motion.div

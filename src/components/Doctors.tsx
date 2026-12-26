@@ -249,21 +249,22 @@ function DoctorCard({ doctor }: { doctor: Doctor }) {
         </div>
 
         {/* Actions */}
-        <div className="flex flex-wrap items-center gap-3 pt-6 mt-auto">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-6 mt-auto">
           <button
             type="button"
             onClick={openConsultation}
-            className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent-600 hover:bg-accent-700 text-white rounded-full font-bold shadow-md transition-colors"
+            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent-600 hover:bg-accent-700 text-white rounded-full font-bold shadow-md transition-colors"
           >
             {t("team.button")}
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </button>
           <a
             href={`tel:${doctor.phoneRaw ?? clinic.phoneRaw}`}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-primary-200 text-primary-800 font-bold hover:border-primary-400 transition-colors"
+            aria-label={`${t("common.callNow")} ${doctor.phone ?? clinic.phone}`}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-primary-200 text-primary-800 font-bold hover:border-primary-400 transition-colors"
           >
             <Phone size={16} aria-hidden="true" />
-            {doctor.phone ?? t("common.callNow")}
+            {t("common.callNow")}
           </a>
         </div>
         </div>

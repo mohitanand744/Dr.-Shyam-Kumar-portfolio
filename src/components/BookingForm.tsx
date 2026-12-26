@@ -153,6 +153,8 @@ export default function BookingForm({ idPrefix, onSuccess }: BookingFormProps) {
         <p role="alert" className="text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-100 rounded-xl px-4 py-3">
           {t("form.error")}{" "}
           <a href={`tel:${clinic.phoneRaw}`} className="underline">{clinic.phone}</a>
+          {" / "}
+          <a href={`tel:${clinic.phone2Raw}`} className="underline">{clinic.phone2}</a>
         </p>
       )}
 
@@ -173,10 +175,16 @@ export default function BookingForm({ idPrefix, onSuccess }: BookingFormProps) {
 
       <div className="pt-4 border-t border-slate-100 text-center">
         <p className="text-sm text-slate-500 mb-1">{t("form.orCall")}</p>
-        <a href={`tel:${clinic.phoneRaw}`} className="inline-flex items-center gap-2 text-xl font-extrabold text-primary-800 hover:text-accent-700">
-          <Phone size={18} className="text-accent-600" aria-hidden="true" />
-          {clinic.phone}
-        </a>
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          <a href={`tel:${clinic.phoneRaw}`} className="inline-flex items-center gap-1.5 text-lg font-extrabold text-primary-800 hover:text-accent-700 whitespace-nowrap">
+            <Phone size={17} className="text-accent-600" aria-hidden="true" />
+            {clinic.phone}
+          </a>
+          <a href={`tel:${clinic.phone2Raw}`} className="inline-flex items-center gap-1.5 text-lg font-extrabold text-primary-800 hover:text-accent-700 whitespace-nowrap">
+            <Phone size={17} className="text-accent-600" aria-hidden="true" />
+            {clinic.phone2}
+          </a>
+        </div>
       </div>
     </form>
   );

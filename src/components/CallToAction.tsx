@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { CalendarCheck, Phone } from "lucide-react";
+import { CalendarCheck, Phone, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 import { clinic } from "@/config/clinic";
@@ -43,22 +43,34 @@ export default function CallToAction() {
               <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">{t("cta.title")}</h2>
               <p className="text-lg text-accent-50">{t("cta.text")}</p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row items-center gap-3.5 shrink-0 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={openConsultation}
-                className="inline-flex items-center justify-center gap-2 bg-white text-accent-800 hover:bg-accent-50 px-7 py-4 rounded-full font-bold shadow-lg transition-colors"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white text-primary-950 hover:bg-accent-50 px-8 h-14 rounded-full font-extrabold text-[0.95rem] shadow-xl shadow-black/20 ring-1 ring-white/80 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-2xl active:scale-[0.98] whitespace-nowrap"
               >
-                <CalendarCheck size={20} aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-600 text-white shrink-0 transition-transform duration-200 group-hover:scale-105">
+                  <CalendarCheck size={16} aria-hidden="true" />
+                </span>
                 {t("cta.button")}
+                <ArrowRight size={17} className="text-accent-700 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </button>
-              <a
-                href={`tel:${clinic.phoneRaw}`}
-                className="inline-flex items-center justify-center gap-2 border-2 border-white/70 bg-accent-900/25 hover:bg-white/10 hover:border-white text-white px-7 py-4 rounded-full font-bold backdrop-blur-[2px] transition-colors"
-              >
-                <Phone size={18} aria-hidden="true" />
-                {clinic.phone}
-              </a>
+              <div className="w-full sm:w-auto flex flex-col gap-2">
+                <a
+                  href={`tel:${clinic.phoneRaw}`}
+                  className="inline-flex items-center justify-center gap-2 border border-white/60 bg-accent-950/30 hover:bg-white/15 hover:border-white text-white px-5 py-2 rounded-full font-bold text-sm backdrop-blur-xs transition-all whitespace-nowrap"
+                >
+                  <Phone size={14} className="text-accent-200" aria-hidden="true" />
+                  {clinic.phone}
+                </a>
+                <a
+                  href={`tel:${clinic.phone2Raw}`}
+                  className="inline-flex items-center justify-center gap-2 border border-white/60 bg-accent-950/30 hover:bg-white/15 hover:border-white text-white px-5 py-2 rounded-full font-bold text-sm backdrop-blur-xs transition-all whitespace-nowrap"
+                >
+                  <Phone size={14} className="text-accent-200" aria-hidden="true" />
+                  {clinic.phone2}
+                </a>
+              </div>
             </div>
           </div>
         </motion.div>

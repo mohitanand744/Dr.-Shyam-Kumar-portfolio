@@ -46,13 +46,20 @@ export default function FAQ() {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
             <SectionHeading id="faq-title" align="left" eyebrow={t("faq.subtitle")} title={t("faq.title")} description={t("faq.description")} />
-            <FadeIn delay={0.1}>
+            <FadeIn delay={0.1} className="-mt-4 flex flex-col items-start gap-2.5">
               <a
                 href={`tel:${clinic.phoneRaw}`}
-                className="-mt-4 inline-flex items-center gap-3 bg-primary-50 hover:bg-primary-100 text-primary-900 px-5 py-3 rounded-full font-bold transition-colors"
+                className="inline-flex items-center gap-3 bg-primary-50 hover:bg-primary-100 text-primary-900 px-5 py-3 rounded-full font-bold transition-colors whitespace-nowrap"
               >
                 <Phone size={18} className="text-accent-600" aria-hidden="true" />
                 {clinic.phone}
+              </a>
+              <a
+                href={`tel:${clinic.phone2Raw}`}
+                className="inline-flex items-center gap-3 bg-primary-50 hover:bg-primary-100 text-primary-900 px-5 py-3 rounded-full font-bold transition-colors whitespace-nowrap"
+              >
+                <Phone size={18} className="text-accent-600" aria-hidden="true" />
+                {clinic.phone2}
               </a>
             </FadeIn>
           </div>

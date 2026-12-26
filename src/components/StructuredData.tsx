@@ -23,14 +23,24 @@ export default function StructuredData() {
       description: en.footer.description,
       telephone: clinic.phone,
       email: clinic.email,
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: clinic.phone,
-        email: clinic.email,
-        contactType: "appointments",
-        areaServed: "IN",
-        availableLanguage: ["English", "Hindi"],
-      },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: clinic.phone,
+          email: clinic.email,
+          contactType: "appointments",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
+        {
+          "@type": "ContactPoint",
+          telephone: clinic.phone2,
+          email: clinic.email,
+          contactType: "appointments",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
+      ],
       isAcceptingNewPatients: true,
       knowsLanguage: ["en", "hi"],
       address: {

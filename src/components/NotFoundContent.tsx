@@ -92,13 +92,16 @@ export default function NotFoundContent() {
               <CalendarCheck size={18} aria-hidden="true" />
               {t("common.bookAppointment")}
             </button>
-            <a
-              href={`tel:${clinic.phoneRaw}`}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-200 bg-white hover:border-primary-400 text-primary-900 px-6 py-3.5 font-bold shadow-xs transition-colors"
-            >
-              <Phone size={17} className="text-accent-600" aria-hidden="true" />
-              {clinic.phone}
-            </a>
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-primary-200 bg-white hover:border-primary-400 text-primary-900 px-5 py-3.5 font-bold shadow-xs transition-colors">
+              <a href={`tel:${clinic.phoneRaw}`} className="inline-flex items-center gap-1.5 hover:text-accent-700 whitespace-nowrap">
+                <Phone size={17} className="text-accent-600" aria-hidden="true" />
+                {clinic.phone}
+              </a>
+              <span className="text-slate-300" aria-hidden="true">/</span>
+              <a href={`tel:${clinic.phone2Raw}`} className="hover:text-accent-700 whitespace-nowrap">
+                {clinic.phone2}
+              </a>
+            </div>
           </div>
         </motion.div>
 

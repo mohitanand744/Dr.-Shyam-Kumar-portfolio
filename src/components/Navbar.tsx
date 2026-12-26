@@ -180,10 +180,16 @@ export default function Navbar() {
               <MapPin size={14} className="text-accent-300" aria-hidden="true" />
               {t("common.addressShort")}
             </span>
-            <a href={`tel:${clinic.phoneRaw}`} className="flex items-center gap-1.5 font-semibold text-white hover:text-accent-200">
+            <span className="flex items-center gap-1.5 font-semibold text-white">
               <Phone size={14} className="text-accent-300" aria-hidden="true" />
-              {clinic.phone}
-            </a>
+              <a href={`tel:${clinic.phoneRaw}`} className="hover:text-accent-200 whitespace-nowrap">
+                {clinic.phone}
+              </a>
+              <span className="text-primary-300" aria-hidden="true">/</span>
+              <a href={`tel:${clinic.phone2Raw}`} className="hover:text-accent-200 whitespace-nowrap">
+                {clinic.phone2}
+              </a>
+            </span>
           </div>
         </div>
       </div>

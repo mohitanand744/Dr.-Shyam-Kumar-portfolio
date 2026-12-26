@@ -62,24 +62,27 @@ export default function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: EASE_SMOOTH }}
-              className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-8"
+              className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-3 mb-8"
             >
               <button
                 type="button"
                 onClick={openConsultation}
-                className="group inline-flex justify-center items-center gap-2 bg-accent-600 hover:bg-accent-700 text-white px-8 py-4 rounded-full text-base font-bold shadow-lg shadow-accent-600/20 transition-all hover:-translate-y-0.5"
+                className="group inline-flex justify-center items-center gap-2 bg-accent-600 hover:bg-accent-700 text-white px-8 py-4 rounded-full text-base font-bold shadow-lg shadow-accent-600/20 transition-all hover:-translate-y-0.5 whitespace-nowrap"
               >
                 <CalendarCheck size={20} aria-hidden="true" />
                 {t("common.bookAppointment")}
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </button>
-              <a
-                href={`tel:${clinic.phoneRaw}`}
-                className="inline-flex justify-center items-center gap-2 bg-white text-primary-900 border border-primary-200 hover:border-primary-400 px-8 py-4 rounded-full text-base font-bold shadow-sm transition-all"
-              >
-                <Phone size={18} className="text-accent-600" aria-hidden="true" />
-                {clinic.phone}
-              </a>
+              <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-white text-primary-900 border border-primary-200 hover:border-primary-400 px-5 py-3.5 rounded-full text-sm sm:text-base font-bold shadow-sm transition-all">
+                <a href={`tel:${clinic.phoneRaw}`} className="inline-flex items-center gap-1.5 hover:text-accent-700 whitespace-nowrap">
+                  <Phone size={16} className="text-accent-600" aria-hidden="true" />
+                  {clinic.phone}
+                </a>
+                <span className="text-slate-300" aria-hidden="true">/</span>
+                <a href={`tel:${clinic.phone2Raw}`} className="inline-flex items-center gap-1.5 hover:text-accent-700 whitespace-nowrap">
+                  {clinic.phone2}
+                </a>
+              </div>
             </motion.div>
 
             <motion.ul

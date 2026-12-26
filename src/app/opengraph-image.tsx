@@ -34,7 +34,7 @@ export default async function OpengraphImage() {
             Ortho, neuro & sports physiotherapy · Post-surgery rehab · Home visits
           </div>
           <div style={{ fontSize: 28, marginTop: "36px", color: "#ddbb86" }}>
-            {`Open every day · Sitamarhi · ${clinic.phone}`}
+            {`Open every day · Sitamarhi · ${clinic.phone} / ${clinic.phone2}`}
           </div>
         </div>
       </div>

@@ -13,6 +13,8 @@ export const clinic = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL as string,
   phone: "+91 73689 35837",
   phoneRaw: "+917368935837",
+  phone2: "+91 77818 19787",
+  phone2Raw: "+917781819787",
   email: "orthoneuroclinic15@gmail.com",
   /** Booking requests are emailed here through FormSubmit. */
   bookingEndpoint: "https://formsubmit.co/ajax/orthoneuroclinic15@gmail.com",

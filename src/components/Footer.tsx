@@ -9,7 +9,7 @@ import { NAV_LINKS } from "@/components/Navbar";
 import { SERVICE_KEYS } from "@/config/content";
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-primary-950 via-primary-950 to-[#0a1814] text-primary-100/80 pt-16 pb-28 md:pb-10">
@@ -78,7 +78,10 @@ export default function Footer() {
               </p>
               <p className="flex gap-3">
                 <Phone size={18} className="text-accent-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <a href={`tel:${clinic.phoneRaw}`} className="font-semibold text-white hover:text-accent-300">{clinic.phone}</a>
+                <span className="flex flex-col gap-1">
+                  <a href={`tel:${clinic.phoneRaw}`} className="font-semibold text-white hover:text-accent-300">{clinic.phone}</a>
+                  <a href={`tel:${clinic.phone2Raw}`} className="font-semibold text-white hover:text-accent-300">{clinic.phone2}</a>
+                </span>
               </p>
               <p className="flex gap-3">
                 <Mail size={18} className="text-accent-400 shrink-0 mt-0.5" aria-hidden="true" />
@@ -96,9 +99,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-sm text-primary-200/70">
-          <p>{t("footer.copyright").replace("{year}", new Date().getFullYear().toString())}</p>
-          <p>{t("footer.disclaimer")}</p>
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-sm text-primary-200/70">
+          <div className="space-y-1">
+            <p>{t("footer.copyright").replace("{year}", new Date().getFullYear().toString())}</p>
+            <p>{t("footer.disclaimer")}</p>
+          </div>
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 shrink-0">
+            <Link href="/privacy-policy" className="hover:text-accent-300 transition-colors whitespace-nowrap">
+              {language === "hi" ? "गोपनीयता नीति" : "Privacy Policy"}
+            </Link>
+            <Link href="/terms-and-conditions" className="hover:text-accent-300 transition-colors whitespace-nowrap">
+              {language === "hi" ? "नियम और शर्तें" : "Terms & Conditions"}
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

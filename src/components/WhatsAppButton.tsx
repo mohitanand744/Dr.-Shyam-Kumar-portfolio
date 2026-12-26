@@ -26,7 +26,7 @@ export default function WhatsAppButton() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 z-40 flex items-center gap-3">
+    <div className="pointer-events-none fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 z-40 flex items-center gap-3">
       <AnimatePresence>
         {showBubble && (
           <motion.div
