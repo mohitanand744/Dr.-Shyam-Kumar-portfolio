@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -81,8 +82,10 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { language, t } = useLanguage();
   const { openConsultation } = useModal();
+  const pathname = usePathname();
   const megaRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const hoverOpenedAtRef = useRef<number>(0);
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current) {
@@ -93,12 +96,39 @@ export default function Navbar() {
 
   const openMega = () => {
     clearCloseTimer();
-    setMegaOpen(true);
+    if (!megaOpen) {
+      hoverOpenedAtRef.current = Date.now();
+      setMegaOpen(true);
+    }
+  };
+
+  const toggleMegaByClick = () => {
+    clearCloseTimer();
+    // Ignore the instant click right after hover opened the menu so it doesn't snap shut.
+    if (megaOpen && Date.now() - hoverOpenedAtRef.current < 350) return;
+    setMegaOpen((o) => !o);
   };
 
   const scheduleMegaClose = () => {
     clearCloseTimer();
     closeTimerRef.current = window.setTimeout(() => setMegaOpen(false), 150);
+  };
+
+  const close = () => {
+    setIsOpen(false);
+    setMegaOpen(false);
+    setMobileServicesOpen(false);
+  };
+
+  const handleHashClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    close();
+    if (pathname !== "/" || !href.startsWith("/#")) return;
+    const id = href.slice(2);
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    window.history.pushState(null, "", `#${id}`);
+    el.scrollIntoView({ behavior: "smooth" });
   };
 
   useEffect(() => {
@@ -134,11 +164,6 @@ export default function Navbar() {
   }, [megaOpen]);
 
   useEffect(() => () => clearCloseTimer(), []);
-
-  const close = () => {
-    setIsOpen(false);
-    setMegaOpen(false);
-  };
 
   return (
     <header className={`sticky top-0 z-50 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-md" : "shadow-sm"}`}>
@@ -178,7 +203,7 @@ export default function Navbar() {
             >
               <button
                 type="button"
-                onClick={() => setMegaOpen((o) => !o)}
+                onClick={toggleMegaByClick}
                 aria-expanded={megaOpen}
                 aria-haspopup="true"
                 aria-controls="services-mega-menu"
@@ -202,7 +227,7 @@ export default function Navbar() {
                     aria-label={t("navbar.navServices")}
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.98, pointerEvents: "none" }}
                     transition={{ duration: 0.2, ease: EASE_SMOOTH }}
                     className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[44rem] whitespace-normal z-50"
                   >
@@ -236,7 +261,7 @@ export default function Navbar() {
                       <div className="flex items-center justify-between gap-4 bg-slate-50 border-t border-slate-100 px-5 py-3">
                         <Link
                           href="/#services"
-                          onClick={() => setMegaOpen(false)}
+                          onClick={(e) => handleHashClick(e, "/#services")}
                           className="inline-flex items-center gap-1.5 text-sm font-bold text-primary-800 hover:text-accent-700 transition-colors"
                         >
                           {language === "hi" ? "सभी सेवाएं देखें" : "View all services"}
@@ -261,7 +286,12 @@ export default function Navbar() {
             </div>
 
             {NAV_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-primary-700 transition-colors py-2">
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={(e) => handleHashClick(e, l.href)}
+                className="hover:text-primary-700 transition-colors py-2"
+              >
                 {t(l.key)}
               </Link>
             ))}
@@ -355,7 +385,7 @@ export default function Navbar() {
                     })}
                     <Link
                       href="/#services"
-                      onClick={close}
+                      onClick={(e) => handleHashClick(e, "/#services")}
                       className="sm:col-span-2 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-primary-800 hover:text-accent-700"
                     >
                       {language === "hi" ? "सभी सेवाएं देखें" : "View all services"}
@@ -371,7 +401,7 @@ export default function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              onClick={close}
+              onClick={(e) => handleHashClick(e, l.href)}
               className="px-4 py-3 text-slate-700 font-semibold rounded-xl hover:bg-primary-50 hover:text-primary-800 transition-colors"
             >
               {t(l.key)}

@@ -53,15 +53,38 @@ export default function ServiceDetail({ serviceKey }: { serviceKey: ServiceKey }
   return (
     <article className="bg-white">
       {/* Hero Header */}
-      <section className="relative overflow-clip bg-gradient-to-b from-primary-50 via-white to-white pt-10 pb-14 md:pt-14 md:pb-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -right-32 h-[28rem] w-[28rem] rounded-full bg-accent-100/60 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-24 -left-32 h-[24rem] w-[24rem] rounded-full bg-primary-100/60 blur-3xl"
-        />
+      <section className="relative overflow-clip bg-gradient-to-br from-primary-50/90 via-white to-accent-50/45 pt-10 pb-14 md:pt-14 md:pb-20">
+        {/* Layered architectural grid, concentric rings & service icon watermark */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(31, 68, 57, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 68, 57, 0.055) 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+              maskImage: "radial-gradient(ellipse 80% 75% at 25% 35%, #000 30%, transparent 100%)",
+              WebkitMaskImage: "radial-gradient(ellipse 80% 75% at 25% 35%, #000 30%, transparent 100%)",
+            }}
+          />
+          <svg
+            viewBox="0 0 500 500"
+            className="absolute -top-36 -right-28 h-[32rem] w-[32rem] text-accent-500/[0.12]"
+            fill="none"
+          >
+            <circle cx="250" cy="250" r="120" stroke="currentColor" strokeWidth="1.25" />
+            <circle cx="250" cy="250" r="175" stroke="currentColor" strokeWidth="1" strokeDasharray="6 8" />
+            <circle cx="250" cy="250" r="230" stroke="currentColor" strokeWidth="1" />
+          </svg>
+          <Icon
+            size={260}
+            strokeWidth={0.9}
+            className="hidden md:block absolute -bottom-16 -left-14 text-primary-800/[0.045] -rotate-12"
+          />
+          <div className="absolute -top-32 -right-32 h-[28rem] w-[28rem] rounded-full bg-accent-100/60 blur-3xl" />
+          <div className="absolute top-24 -left-32 h-[24rem] w-[24rem] rounded-full bg-primary-100/60 blur-3xl" />
+          <span className="hidden lg:block absolute top-16 left-[46%] h-px w-28 -rotate-45 bg-gradient-to-r from-transparent via-accent-400/40 to-transparent" />
+          <span className="hidden lg:block absolute bottom-12 right-[44%] h-px w-24 -rotate-45 bg-gradient-to-r from-transparent via-primary-500/30 to-transparent" />
+        </div>
 
         <div className="relative z-10 container mx-auto max-w-7xl px-4">
           <FadeIn y={10}>

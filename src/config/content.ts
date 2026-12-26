@@ -25,6 +25,9 @@ export interface Doctor {
   interests: string[];
   /** University, for search-engine data (JSON-LD alumniOf). */
   alumniOf?: string;
+  /** Optional doctor-specific phone number for the Call button. */
+  phone?: string;
+  phoneRaw?: string;
   /** Details not filled in yet: left out of search-engine data. */
   placeholder?: boolean;
   /** Not shown on the site. Remove this flag to show the doctor again. */
@@ -45,8 +48,21 @@ export const DOCTORS: Doctor[] = [
     interests: ["i1", "i2", "i3", "i4", "i5", "i6"],
     alumniOf: "AryaBhatta Knowledge University",
   },
-  // Hidden for now. To show: fill in team.doctors.doctor2 in both locale files, add a photo, then remove `hidden` and `placeholder`.
-  { id: "doctor2", highlights: [], experience: [], quals: [], interests: [], placeholder: true, hidden: true },
+  {
+    id: "doctor2",
+    photo: "/images/dr-amit-raj.png",
+    phone: "+91 77818 19787",
+    phoneRaw: "+917781819787",
+    highlights: ["h1", "h2"],
+    experience: [
+      { key: "e1", tags: ["e1t1", "e1t2", "e1t3", "e1t4", "e1t5", "e1t6"] },
+      { key: "e2" },
+      { key: "e3" },
+    ],
+    quals: ["q1"],
+    interests: ["i1", "i2", "i3", "i4", "i5", "i6"],
+    alumniOf: "AryaBhatta Knowledge University",
+  },
 ];
 
 /** Doctors shown on the site. */

@@ -107,13 +107,13 @@ export default function Hero() {
             <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.5rem] bg-primary-800" aria-hidden="true" />
             <div className="relative aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white">
               <Image
-                src="/images/modern_equipment.jpg"
-                alt={t("facilities.img3")}
+                src="/images/hero-clinic.jpg"
+                alt={t("facilities.img1")}
                 fill
                 preload
                 fetchPriority="high"
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[center_20%]"
               />
             </div>
 

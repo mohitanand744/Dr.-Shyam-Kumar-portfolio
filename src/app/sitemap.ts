@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
       images: [
+        `${url}/images/hero-clinic.jpg`,
         `${url}/images/modern_equipment.jpg`,
         `${url}/images/therapy_session.png`,
         `${url}/images/rehabilitation.png`,

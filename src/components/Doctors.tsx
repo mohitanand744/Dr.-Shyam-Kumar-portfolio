@@ -4,7 +4,7 @@ import { useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import type { Swiper as SwiperType } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Keyboard } from "swiper/modules";
+import { A11y, Autoplay, Keyboard } from "swiper/modules";
 import {
   GraduationCap,
   Hospital,
@@ -259,11 +259,11 @@ function DoctorCard({ doctor }: { doctor: Doctor }) {
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </button>
           <a
-            href={`tel:${clinic.phoneRaw}`}
+            href={`tel:${doctor.phoneRaw ?? clinic.phoneRaw}`}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-primary-200 text-primary-800 font-bold hover:border-primary-400 transition-colors"
           >
             <Phone size={16} aria-hidden="true" />
-            {t("common.callNow")}
+            {doctor.phone ?? t("common.callNow")}
           </a>
         </div>
         </div>
@@ -304,10 +304,10 @@ export default function Doctors() {
               <span className="text-primary-100 font-bold tabular-nums">
                 <span className="text-accent-300 text-2xl">{pad(active + 1)}</span> / {pad(count)}
               </span>
-              <button type="button" aria-label={t("team.prev")} className={arrowClass} onClick={() => swiper?.slidePrev()} disabled={active === 0}>
+              <button type="button" aria-label={t("team.prev")} className={arrowClass} onClick={() => swiper?.slidePrev()}>
                 <ChevronLeft size={22} />
               </button>
-              <button type="button" aria-label={t("team.next")} className={arrowClass} onClick={() => swiper?.slideNext()} disabled={active === count - 1}>
+              <button type="button" aria-label={t("team.next")} className={arrowClass} onClick={() => swiper?.slideNext()}>
                 <ChevronRight size={22} />
               </button>
             </div>
@@ -315,12 +315,14 @@ export default function Doctors() {
         </div>
 
         <Swiper
-          modules={[A11y, Keyboard]}
+          modules={[A11y, Autoplay, Keyboard]}
           slidesPerView={1}
           spaceBetween={32}
+          loop={count > 1}
+          autoplay={count > 1 ? { delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: false } : false}
           keyboard={{ enabled: true, onlyInViewport: true }}
           onSwiper={setSwiper}
-          onSlideChange={(s) => setActive(s.activeIndex)}
+          onSlideChange={(s) => setActive(s.realIndex)}
           className="!overflow-clip !pb-8 !-mb-8"
         >
           {DOCTORS.map((d) => (
@@ -337,7 +339,7 @@ export default function Doctors() {
               <button
                 key={d.id}
                 type="button"
-                onClick={() => swiper?.slideTo(i)}
+                onClick={() => (count > 1 ? swiper?.slideToLoop(i) : swiper?.slideTo(i))}
                 aria-current={active === i}
                 className={`flex items-center gap-3 pl-1.5 pr-5 py-1.5 rounded-full border transition-all ${
                   active === i ? "bg-white border-white text-primary-950 shadow-lg" : "border-white/20 text-primary-100 hover:border-white/50"

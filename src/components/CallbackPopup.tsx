@@ -247,7 +247,7 @@ export default function CallbackPopup() {
 
                       <div>
                         <label htmlFor="callback-phone" className="block text-sm font-semibold text-slate-700 mb-1.5">
-                          {t("callback.phoneLabel")}
+                          {t("callback.phoneLabel")} <span className="text-rose-600" aria-hidden="true">*</span>
                         </label>
                         <input
                           ref={inputRef}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Phone, MapPin, Mail, Clock } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { clinic } from "@/config/clinic";
-import Logo from "@/components/Logo";
+import Logo, { LogoMark } from "@/components/Logo";
 import { NAV_LINKS } from "@/components/Navbar";
 import { SERVICE_KEYS } from "@/config/content";
 
@@ -12,8 +12,32 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-primary-950 text-primary-100/80 pt-16 pb-28 md:pb-10">
-      <div className="container mx-auto max-w-7xl px-4">
+    <footer className="relative overflow-hidden bg-gradient-to-b from-primary-950 via-primary-950 to-[#0a1814] text-primary-100/80 pt-16 pb-28 md:pb-10">
+      {/* Subtle top brand gradient bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-primary-800 via-accent-500 to-primary-800"
+      />
+      {/* Architectural dark-mode background design */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(221, 187, 134, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(221, 187, 134, 0.055) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage: "radial-gradient(ellipse 80% 70% at 85% 20%, #000 25%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 85% 20%, #000 25%, transparent 100%)",
+          }}
+        />
+        <div className="absolute -top-28 -left-24 h-80 w-80 rounded-full bg-accent-500/[0.12] blur-3xl" />
+        <div className="absolute -bottom-32 right-[15%] h-96 w-96 rounded-full bg-primary-500/[0.14] blur-3xl" />
+        <div className="hidden sm:block absolute -right-14 -bottom-16 opacity-[0.06]">
+          <LogoMark className="w-80 h-80" />
+        </div>
+      </div>
+
+      <div className="relative z-10 container mx-auto max-w-7xl px-4">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <Logo title={t("common.clinicName")} subtitle={t("common.clinicType")} variant="dark" />

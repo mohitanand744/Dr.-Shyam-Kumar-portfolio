@@ -79,13 +79,17 @@ export default function BookingForm({ idPrefix, onSuccess }: BookingFormProps) {
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       <div>
-        <label htmlFor={id("name")} className={labelClass}>{t("form.nameLabel")}</label>
+        <label htmlFor={id("name")} className={labelClass}>
+          {t("form.nameLabel")} <span className="text-rose-600" aria-hidden="true">*</span>
+        </label>
         <input id={id("name")} required type="text" autoComplete="name" value={data.name} onChange={set("name")} placeholder={t("form.namePlaceholder")} className={inputClass} />
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
-        <div className="col-span-2">
-          <label htmlFor={id("phone")} className={labelClass}>{t("form.phoneLabel")}</label>
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_9.25rem] gap-3">
+        <div>
+          <label htmlFor={id("phone")} className={labelClass}>
+            {t("form.phoneLabel")} <span className="text-rose-600" aria-hidden="true">*</span>
+          </label>
           <input
             id={id("phone")}
             required
@@ -139,7 +143,9 @@ export default function BookingForm({ idPrefix, onSuccess }: BookingFormProps) {
       </fieldset>
 
       <div>
-        <label htmlFor={id("issue")} className={labelClass}>{t("form.issueLabel")}</label>
+        <label htmlFor={id("issue")} className={labelClass}>
+          {t("form.issueLabel")} <span className="text-rose-600" aria-hidden="true">*</span>
+        </label>
         <textarea id={id("issue")} required rows={3} value={data.issue} onChange={set("issue")} placeholder={t("form.issuePlaceholder")} className={`${inputClass} resize-none`} />
       </div>
 
