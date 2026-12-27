@@ -15,9 +15,9 @@ export const clinic = {
   phoneRaw: "+917368935837",
   phone2: "+91 77818 19787",
   phone2Raw: "+917781819787",
-  email: "orthoneuroclinic15@gmail.com",
+  email: "orthoneurorehabphysiotherapy@gmail.com",
   /** Booking requests are emailed here through FormSubmit. */
-  bookingEndpoint: "https://formsubmit.co/ajax/orthoneuroclinic15@gmail.com",
+  bookingEndpoint: "https://formsubmit.co/ajax/orthoneurorehabphysiotherapy@gmail.com",
   address: {
     street: "Opposite South Gate of Sadar Hospital, Beside Durga Mandir, Bata Gali",
     locality: "Sitamarhi",
